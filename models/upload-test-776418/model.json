@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Upload test",
+    "ru": "Проверка загрузки"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Automatic test, will be closed."
+  },
+  "tags": [
+    "test"
+  ],
+  "added": "2026-12-23"
+}
