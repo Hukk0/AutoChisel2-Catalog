@@ -52,6 +52,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
       SHA: ${{ github.event.pull_request.head.sha }}
+      BRANCH: ${{ github.head_ref }}
       VERDICT: ${{ needs.check.outputs.verdict }}
     steps:
       - run: |
@@ -70,6 +71,8 @@ jobs:
             if gh pr merge "$PR" --rebase --match-head-commit "$SHA"; then
               # A merge made here does not start the push run by itself.
               gh workflow run catalog.yml --ref main
+              # Nor is the branch deleted by the repository's own setting then.
+              gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH" || true
               exit 0
             fi
             sleep $((try * 3))
