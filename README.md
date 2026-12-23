@@ -41,7 +41,9 @@ GitHub checks every pull request and publishes `main` to GitHub Pages (Settings 
 | `models/<id>.chisel` | the model |
 | `previews/<id>.png` | its picture, 256 × 256 |
 
-`worker/` is a Cloudflare Worker that takes a model from the mod (at most 2 MB) and opens a pull request with it. Nothing gets into the catalog until the pull request is merged.
+`worker/` is a Cloudflare Worker that takes a model from the mod (at most 2 MB) and opens a pull request with it. When the check passes, the model is merged and published by itself in a minute or two; a bad file is closed. Pull requests made by people wait for a review.
+
+To take a model out, delete its folder in `models/`. To stop taking models from the mod, set `UPLOADS = "off"` in `worker/wrangler.toml` and run `worker/deploy.ps1`.
 
 To try the catalog in the game before publishing it, build `site/` and put its full path into `CatalogUrl` in `VintagestoryData/autochisel/settings.json`.
 

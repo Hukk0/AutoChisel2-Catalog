@@ -10,6 +10,9 @@ jobs:
   check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      verdict: ${{ steps.models.outputs.verdict }}
     steps:
       # The checking scripts come from main, the models from the pull request: a pull request can't change its own check.
       - uses: actions/checkout@v4
@@ -20,7 +23,59 @@ jobs:
         with:
           path: pr
           persist-credentials: false
-      - run: rm -rf models && mv pr/models models && rm -rf pr && node tools/build.mjs --check
+      - run: mv models was && mv pr/models models && rm -rf pr
+      - id: models
+        run: |
+          if node tools/build.mjs --check --against was; then
+            echo "verdict=good" >> "$GITHUB_OUTPUT"
+          else
+            echo "verdict=bad" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+  # A model sent from the mod goes into the catalog as soon as its check has passed; a bad one is closed.
+  # Pull requests of people (from forks or other branches) wait for the owner.
+  accept:
+    needs: check
+    if: >-
+      always() && needs.check.outputs.verdict != ''
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && startsWith(github.head_ref, 'upload/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      VERDICT: ${{ needs.check.outputs.verdict }}
+    steps:
+      - run: |
+          if [ "$VERDICT" != good ]; then
+            gh pr close "$PR" --delete-branch --comment "The check found a problem with the model, see its log."
+            exit 0
+          fi
+          # Only one new model, nothing else.
+          files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | .status + " " + .filename' | sort)
+          id=$(sed -nE '1s#^added models/([a-z0-9-]+)/model\.chisel$#\1#p' <<< "$files")
+          if [ -z "$id" ] || [ "$files" != "added models/$id/model.chisel"$'\n'"added models/$id/model.json" ]; then
+            echo "::error::Not just one new model: left for the owner"
+            exit 1
+          fi
+          for try in 1 2 3 4 5; do
+            if gh pr merge "$PR" --rebase --match-head-commit "$SHA"; then
+              # A merge made here does not start the push run by itself.
+              gh workflow run catalog.yml --ref main
+              exit 0
+            fi
+            sleep $((try * 3))
+          done
+          exit 1
+
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -36,8 +91,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
-      - run: node tools/build.mjs
+      - run: node tools/build.mjs --skip-bad
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

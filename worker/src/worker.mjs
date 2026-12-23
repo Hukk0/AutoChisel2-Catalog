@@ -1,17 +1,19 @@
-// Takes a model from the mod and opens a pull request with it. Nothing gets into the catalog without the owner's merge.
+// Takes a model from the mod and opens a pull request with it. .github/workflows/catalog.yml checks the model there
+// and publishes it by itself.
 //
 // POST /models, Content-Type: application/octet-stream
 //   int32 LE  length of the JSON
 //   JSON      { name, author, description?, tags?, turn?, rights: true }, UTF-8
 //   the rest  the .chisel file
 // Answer: { ok: true, id } or { ok: false, error, field? }
-//   error: closed, method, type, size, json, meta, rights, format, busy, full, sent, github
+//   error: closed, method, type, size, json, meta, rights, format, busy, full, sent, there, github
 import { Buffer } from 'node:buffer';
 import { checkMeta, MetaError } from '../../tools/meta.mjs';
 
 const MAX_MODEL = 2 << 20;    // 10 ms of processor time on the free plan
 const MAX_JSON = 8 << 10;
-const MAX_WAITING = 50;       // pull requests nobody has looked at yet
+const MAX_WAITING = 50;       // pull requests that did not get through
+const MAX_DAY = 60;           // models in 24 hours, from everyone together: nobody looks at them before they are published
 const WHO = { name: 'Auto Chisel 2 catalog', email: '66970843+Hukk0@users.noreply.github.com' };
 
 const answer = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -66,13 +68,17 @@ async function take(request, env) {
   const branch = 'upload/' + sha.slice(0, 24);
   const github = (method, path, data, missing) => call(env, method, path, data, missing);
 
-  const [waiting, sent, main] = await Promise.all([
+  const dayAgo = new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 19) + 'Z';
+  const [waiting, today, sent, main, there] = await Promise.all([
     github('GET', `/pulls?state=open&per_page=1&page=${MAX_WAITING}`),
+    github('GET', `/commits?sha=main&since=${dayAgo}&per_page=1&page=${MAX_DAY}`),
     github('GET', `/git/ref/heads/${branch}`, undefined, true),
     github('GET', '/git/ref/heads/main'),
+    published(env, sha),
   ]);
+  if (there) throw new Refusal(409, 'there');
   if (sent) throw new Refusal(409, 'sent');
-  if (waiting.length) throw new Refusal(503, 'full');
+  if (waiting.length || today.length) throw new Refusal(503, 'full');
 
   const json = JSON.stringify({ ...meta, added: new Date().toISOString().slice(0, 10) }, null, 2) + '\n';
   const parent = main.object.sha;
@@ -91,7 +97,7 @@ async function take(request, env) {
     // The sender's words stand only inside the code block: no links, no mentions. They have no line breaks, so they can't end it.
     await github('POST', '/pulls', {
       title: `Model: ${id}`, head: branch, base: 'main', maintainer_can_modify: false,
-      body: 'Sent from the mod. Look at the model before merging: download `model.chisel` from the Files tab.\n\n~~~~json\n' + json + '~~~~\n',
+      body: 'Sent from the mod. It is merged by itself when the check passes.\n\n~~~~json\n' + json + '~~~~\n',
     });
   } catch (e) {
     await github('DELETE', `/git/refs/heads/${branch}`, undefined, true);   // or the next try would be told it was sent
@@ -114,6 +120,16 @@ function readMeta(bytes) {
   } catch (e) {
     if (e instanceof MetaError) throw new Refusal(400, 'meta', e.field);
     throw e;
+  }
+}
+
+/** The same file is in the published list. When the list can't be read, the check of the pull request finds it. */
+async function published(env, sha) {
+  try {
+    const r = await fetch(env.SITE + 'index.json', { headers: { 'User-Agent': 'AutoChisel2-Catalog' } });
+    return r.ok && (await r.text()).includes(sha);
+  } catch {
+    return false;
   }
 }
 

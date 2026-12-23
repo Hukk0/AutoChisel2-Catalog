@@ -7,6 +7,7 @@ preview_urls = false
 
 [vars]
 REPO = "Hukk0/AutoChisel2-Catalog"
+SITE = "https://hukk0.github.io/AutoChisel2-Catalog/"
 UPLOADS = "on"        # "off" stops taking models; then deploy.ps1
 
 # GITHUB_TOKEN is a secret: access.ps1 -What github

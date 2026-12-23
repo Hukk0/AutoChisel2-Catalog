@@ -1,5 +1,7 @@
 // node tools/build.mjs          checks every model and builds site/ (what GitHub Pages serves)
 // node tools/build.mjs --check  only checks
+//   --against <folder>  an earlier models/: what has not changed since is not checked again
+//   --skip-bad          a bad model is left out and named instead of stopping everything
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -13,6 +15,8 @@ const LIMITS = { cells: 2_000_000, rawBytes: 256 << 20, side: 16384 };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checkOnly = process.argv.includes('--check');
+const skipBad = process.argv.includes('--skip-bad');
+const against = process.argv.includes('--against') ? path.resolve(process.argv[process.argv.indexOf('--against') + 1]) : null;
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const errors = [];
 
@@ -32,7 +36,7 @@ function readModel(id) {
   if (bytes > MAX_FILE) throw new Error(`model.chisel is larger than ${MAX_FILE >> 20} MB`);
   const data = fs.readFileSync(file);
   let grid = null;
-  if (!checkOnly) {
+  if (!checkOnly || against) {   // the picture of a new model is tried too: it must not fail after the merge
     const min = [24, 28, 32].map(o => data.readInt32LE(o));
     const size = [36, 40, 44].map((o, i) => data.readInt32LE(o) - min[i] + 1);
     readChisel(data, LIMITS);   // everything is checked before the picture's grid is made
@@ -43,10 +47,24 @@ function readModel(id) {
   return { entry, data, preview: grid && drawPreview(grid, info.palette, turn) };
 }
 
+/** The model's hash when both its files are as they were in the earlier folder, else null. */
+function unchanged(id) {
+  const same = f => {
+    const [now, was] = [path.join(root, 'models', id, f), path.join(against, id, f)];
+    return fs.existsSync(now) && fs.existsSync(was) && fs.readFileSync(now).equals(fs.readFileSync(was));
+  };
+  return against && same('model.json') && same('model.chisel') ? sha(fs.readFileSync(path.join(root, 'models', id, 'model.chisel'))) : null;
+}
+
 const models = [];
 const bySha = new Map();
-for (const d of fs.readdirSync(path.join(root, 'models'), { withFileTypes: true })) {
-  if (d.name.startsWith('.')) continue;
+const folders = fs.readdirSync(path.join(root, 'models'), { withFileTypes: true }).filter(d => !d.name.startsWith('.'));
+const changed = folders.filter(d => {
+  const was = d.isDirectory() && unchanged(d.name);
+  if (was) bySha.set(was, d.name);
+  return !was;
+});
+for (const d of changed) {
   try {
     if (!d.isDirectory()) throw new Error('only folders belong in models/');
     const m = readModel(d.name);
@@ -59,8 +77,8 @@ for (const d of fs.readdirSync(path.join(root, 'models'), { withFileTypes: true 
   }
 }
 if (errors.length) {
-  for (const e of errors) console.error(process.env.GITHUB_ACTIONS ? '::error::' + e : e);
-  process.exit(1);
+  for (const e of errors) console.error((process.env.GITHUB_ACTIONS ? '::error::' : '') + e.replace(/[\r\n]+/g, ' '));
+  if (!skipBad) process.exit(1);
 }
 if (!checkOnly) {
   const site = path.join(root, 'site');
@@ -74,4 +92,4 @@ if (!checkOnly) {
   const list = models.map(m => m.entry).sort((a, b) => b.added.localeCompare(a.added) || a.id.localeCompare(b.id));
   fs.writeFileSync(path.join(site, 'index.json'), JSON.stringify({ format: 1, models: list }));
 }
-console.log(`${models.length} models are fine` + (checkOnly ? '' : ', site/ is built'));
+console.log(`${models.length} models are fine` + (against ? `, ${folders.length - changed.length} have not changed` : '') + (checkOnly ? '' : ', site/ is built'));
