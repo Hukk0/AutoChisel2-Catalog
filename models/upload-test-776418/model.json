@@ -1,0 +1,13 @@
+{
+  "name": {
+    "en": "Upload test"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Automatic test, will be removed."
+  },
+  "tags": [
+    "test"
+  ],
+  "added": "2026-12-23"
+}
