@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Christmas Tree"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Height includes the topper. Detail sets the number of layers drawn before scaling. Fine detail takes more memory. Keep the seed to reuse the same tree."
+  },
+  "tags": [
+    "christmas",
+    "tree"
+  ],
+  "added": "2026-12-23"
+}
