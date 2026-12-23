@@ -3,12 +3,13 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -23,7 +24,13 @@ jobs:
         with:
           path: pr
           persist-credentials: false
-      - run: mv models was && mv pr/models models && rm -rf pr
+      - run: |
+          mkdir was
+          for d in models generators; do
+            if [ -e "$d" ]; then mv "$d" was/; fi
+            if [ -e "pr/$d" ]; then mv "pr/$d" "$d"; fi
+          done
+          rm -rf pr
       - id: models
         run: |
           if node tools/build.mjs --check --against was; then
@@ -34,7 +41,8 @@ jobs:
           fi
 
   # A model sent from the mod goes into the catalog as soon as its check has passed; a bad one is closed.
-  # Pull requests of people (from forks or other branches) wait for the owner.
+  # Pull requests of people (from forks or other branches) wait for the owner. So do generators: they are programs,
+  # and a program is looked at by a person before everybody gets it.
   accept:
     needs: check
     if: >-
@@ -57,11 +65,15 @@ jobs:
     steps:
       - run: |
           if [ "$VERDICT" != good ]; then
-            gh pr close "$PR" --delete-branch --comment "The check found a problem with the model, see its log."
+            gh pr close "$PR" --delete-branch --comment "The check found a problem, see its log."
+            exit 0
+          fi
+          files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | .status + " " + .filename' | sort)
+          if grep -q '^added generators/' <<< "$files"; then
+            gh pr comment "$PR" --body "A new generator. Read generator.cs in the Files tab, then merge to publish it, or close."
             exit 0
           fi
           # Only one new model, nothing else.
-          files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | .status + " " + .filename' | sort)
           id=$(sed -nE '1s#^added models/([a-z0-9-]+)/model\.chisel$#\1#p' <<< "$files")
           if [ -z "$id" ] || [ "$files" != "added models/$id/model.chisel"$'\n'"added models/$id/model.json" ]; then
             echo "::error::Not just one new model: left for the owner"
@@ -78,6 +90,23 @@ jobs:
             sleep $((try * 3))
           done
           exit 1
+
+  # Closed by hand: its branch would count as one that still waits.
+  forget:
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && startsWith(github.head_ref, 'upload/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.head_ref }}
+    steps:
+      - run: gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH" || true
 
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
