@@ -1,0 +1,17 @@
+name = "autochisel2-catalog"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[vars]
+REPO = "Hukk0/AutoChisel2-Catalog"
+UPLOADS = "on"        # "off" stops taking models; then deploy.ps1
+
+# GITHUB_TOKEN is a secret: access.ps1 -What github
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "2101"
+simple = { limit = 3, period = 60 }
