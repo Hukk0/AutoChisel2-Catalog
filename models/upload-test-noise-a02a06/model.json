@@ -1,0 +1,13 @@
+{
+  "name": {
+    "en": "Upload test noise"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Automatic test, will be closed."
+  },
+  "tags": [
+    "test"
+  ],
+  "added": "2026-12-23"
+}
