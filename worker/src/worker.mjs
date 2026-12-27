@@ -75,8 +75,10 @@ async function take(request, env, generator) {
   }
   if (model.length > MAX_MODEL) throw new Refusal(413, 'size');
   // Only the start is looked at here; the whole file is checked by tools/build.mjs in the pull request.
-  const magic = model.toString('latin1', 0, 4);
-  if (model.length < 1080 || (magic !== 'CHSL' && magic !== 'ACM1')) throw new Refusal(400, 'format');
+  if (model.length < 1080) throw new Refusal(400, 'format');
+  // "ACM1" is the same layout from the oldest versions of the mod, which can't be read since 1.3.0.
+  if (model.toString('latin1', 0, 4) === 'ACM1') model.write('CHSL', 0, 'latin1');
+  if (model.toString('latin1', 0, 4) !== 'CHSL') throw new Refusal(400, 'format');
 
   const sha = Buffer.from(await crypto.subtle.digest('SHA-256', script ?? model)).toString('hex');
   const id = slug(meta.name.en) + '-' + sha.slice(0, 6);

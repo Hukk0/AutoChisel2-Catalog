@@ -56,8 +56,8 @@ function readMaterials(f, dataEnd) {
  */
 export function readChisel(f, limits, onCell) {
   if (f.length < 1076) throw new Error('too short to be a .chisel file');
-  // "CHSL", or "ACM1": the same layout from older versions of the mod
-  if (![0x4C534843, 0x314D4341].includes(f.readUInt32LE(0))) throw new Error('not a .chisel file');
+  // Only "CHSL": the mod can't read "ACM1" of its oldest versions since 1.3.0, though the layout is the same.
+  if (f.readUInt32LE(0) !== 0x4C534843) throw new Error('not a .chisel file');
   if (f.readUInt16LE(4) !== 1) throw new Error('unknown .chisel version');
   const compression = f[6];
   const voxelCount = Number(f.readBigInt64LE(8));
