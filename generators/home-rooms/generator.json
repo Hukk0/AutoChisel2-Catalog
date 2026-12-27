@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Rooms of a home",
+    "ru": "Комнаты дома"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Eighteen furnished rooms in real size: living room, bedroom, children's room, kitchen, dining room, bathroom, study, library, hall, home cinema, winter garden, sauna, garage and more. Furniture is set for the size you choose, every variant is another one. Open in front or a closed little house.",
+    "ru": "Восемнадцать обставленных комнат в натуральную величину: гостиная, спальня, детская, кухня, столовая, ванная, кабинет, библиотека, прихожая, домашний кинотеатр, зимний сад, сауна, гараж и другие. Мебель встаёт под выбранный размер, каждый вариант – другой. Открыто спереди или закрытый домик."
+  },
+  "tags": [
+    "room",
+    "house",
+    "furniture",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

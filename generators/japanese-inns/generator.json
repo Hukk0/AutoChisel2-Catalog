@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Inns and houses of Japan",
+    "ru": "Рёканы и дома Японии"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Old houses of Japan, 29 kinds: inns, a town house of Kyoto, storehouses, thatched farmhouses, a house of a samurai, a golden pavilion, a tea house, bath houses, a tavern, a no stage, a sake brewery, a water mill. Curved roofs, paper doors, verandas, rooms with mats and hearths.",
+    "ru": "Старые дома Японии, 29 видов: рёканы, городской дом Киото, кладовые кура, крестьянские дома под соломой, дом самурая, золотой павильон, чайный дом, бани, таверна, сцена театра но, пивоварня сакэ, водяная мельница. Изогнутые крыши, бумажные двери, веранды, комнаты с татами и очагами."
+  },
+  "tags": [
+    "building",
+    "house",
+    "japanese",
+    "inn",
+    "tea house"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

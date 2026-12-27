@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Wall panels, mouldings, ceilings",
+    "ru": "Стеновые панели, лепнина, потолки"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Finishing for rooms: wainscot, gilded French panelling, beadboard, Gothic arcades, wallpaper, painted tiles, slats, honeycomb, tufted leather, faceted stone, a frieze, a niche, a gilded mirror; for ceilings a rose, coffers, beams and cornices. Thin, they go on a wall or under a ceiling in a row.",
+    "ru": "Отделка комнат: филёнки, французские панели с позолотой, вагонка, готические аркады, обои, изразцы, рейки, соты, каретная стяжка, гранёный камень, фриз, ниша, зеркало в золочёной раме; для потолка розетка, кессоны, балки и карнизы. Тонкие, ставятся на стену или под потолок в ряд."
+  },
+  "tags": [
+    "wall",
+    "ceiling",
+    "panel",
+    "decor",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

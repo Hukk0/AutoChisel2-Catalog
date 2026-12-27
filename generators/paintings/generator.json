@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Paintings in frames",
+    "ru": "Картины в рамах"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Thirty subjects painted for the size you choose: mountains, the sea, forest, a winter village, still lifes, portraits, a wolf under the moon, a city, a map, space, abstract ones. Every variant is another picture. Frames from a thin one to a golden one, triptychs, a whole wall of pictures, an easel.",
+    "ru": "Тридцать сюжетов, нарисованных под выбранный размер: горы, море, лес, зимняя деревня, натюрморты, портреты, волк под луной, город, карта, космос, абстракции. Каждый вариант – другая картина. Рамы от тонкой до золотой, триптихи, целая стена картин, мольберт."
+  },
+  "tags": [
+    "painting",
+    "picture",
+    "wall",
+    "decor",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

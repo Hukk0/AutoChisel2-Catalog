@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "Courts, banks and stores",
+    "ru": "Суды, банки и универмаги"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Big city buildings in the classical taste, 23 kinds: courts with a dome or a clock tower, banks, a stock exchange, a mint, department stores, a post office, a library, an embassy, a ministry, a casino, a police station. Inside are court rooms, counters, strong rooms, shops and offices.",
+    "ru": "Большие городские здания в классическом духе, 23 вида: суды с куполом и часовой башней, банки, биржа, монетный двор, универмаги, почта, библиотека, посольство, министерство, казино, полицейский участок. Внутри залы суда, кассы, хранилища, магазины и кабинеты."
+  },
+  "tags": [
+    "building",
+    "court",
+    "bank",
+    "shop",
+    "city",
+    "classical"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

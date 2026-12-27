@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Floating island",
+    "ru": "Летающий остров"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "An island in the sky: hollow layered rock with spikes below, meadow, pond with a waterfall, paths, trees and a building on top, or a flat place for a house of your own. Every seed gives another island.",
+    "ru": "Остров в небе: полая слоистая скала с шипами снизу, луг, пруд с водопадом, тропинки, деревья и постройка наверху — или ровное место под свой дом. Каждое зерно даёт новый остров."
+  },
+  "tags": [
+    "landscape",
+    "island",
+    "fantasy",
+    "nature"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

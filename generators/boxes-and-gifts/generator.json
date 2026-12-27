@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Boxes, luggage and gifts",
+    "ru": "Коробки, багаж и подарки"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Things to keep and carry: gifts, crates, barrel, chests with treasure, safe, cardboard boxes, suitcases, backpack, bags, baskets, fruit crates, toolbox, jerrycans, letter boxes, parcels, jewellery box, sacks, bird cage, cat carrier, first-aid box, hay bales, pot of gold.",
+    "ru": "То, в чём хранят и носят: подарки, ящики, бочка, сундуки с сокровищами, сейф, коробки, чемоданы, рюкзак, сумки, корзины, ящики с фруктами, инструменты, канистры, почтовые ящики, посылки, шкатулка, мешки, клетка, переноска с котом, аптечка, тюки сена, горшок с золотом."
+  },
+  "tags": [
+    "box",
+    "chest",
+    "gift",
+    "storage",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

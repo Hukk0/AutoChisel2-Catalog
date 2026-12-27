@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Garden buildings",
+    "ru": "Беседки, оранжереи, колодцы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Gazebos, a rotunda, a bandstand, an iron birdcage, a rustic summerhouse, greenhouses, a palm house, an orangery, a pergola, a rose arch, a striped tent and a well. Frame, roof, climbing plants, what stands inside, steps and lanterns can be changed. Glass has its own colour.",
+    "ru": "Беседки, ротонда с колоннами, эстрада, ажурная «клетка», деревенская беседка, теплицы, пальмовый дом и оранжерея, пергола, арка с розами, полосатый шатёр и колодец. Меняются каркас, крыша, вьющиеся растения, что стоит внутри, ступени и фонари. Стекло отдельным цветом."
+  },
+  "tags": [
+    "garden",
+    "gazebo",
+    "greenhouse",
+    "well",
+    "building"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Miniature world, diorama",
+    "ru": "Миниатюрный мир, диорама"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "A small land on a tray: a castle on the lake, a harbour, a winter village, a desert with pyramids, Japan, a Greek island, a jungle with a volcano, autumn. Houses stand along the roads. Size is the side in voxels, 16 per block.",
+    "ru": "Маленькая страна на подставке: замок на озере, порт, зимняя деревня, пустыня с пирамидами, Япония, греческий остров, джунгли с вулканом, осень. Дома стоят вдоль дорог. Размер — сторона в вокселях, 16 на блок."
+  },
+  "tags": [
+    "diorama",
+    "miniature",
+    "landscape",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

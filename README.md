@@ -35,7 +35,7 @@ One folder in `generators/`, its id is not used in `models/` either:
 
 ```
 generators/christmas-tree/
-  generator.cs      the script from VintagestoryData/autochisel/scripts, at most 256 KB
+  generator.cs      the script from VintagestoryData/autochisel/scripts, at most 512 KB (256 KB when sent from the mod)
   example.chisel    a model it made, for the picture
   generator.json    the same fields as model.json
 ```

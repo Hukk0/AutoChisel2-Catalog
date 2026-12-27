@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "House with rooms inside",
+    "ru": "Дом с комнатами внутри"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "A whole house like a doll's house: storeys of furnished rooms with stairs or a lift, a cellar, an attic, a roof. A family house, flats over shops, a hotel, an office, a school, a hospital, a castle and more. The front is left out to see everything, or closed with a real façade.",
+    "ru": "Целый дом, как кукольный: этажи обставленных комнат с лестницей или лифтом, подвал, чердак, крыша. Семейный дом, квартиры над магазинами, отель, офис, школа, больница, замок и другие. Передняя стена снята, чтобы всё было видно, или закрыта настоящим фасадом."
+  },
+  "tags": [
+    "building",
+    "house",
+    "room",
+    "interior",
+    "dollhouse"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

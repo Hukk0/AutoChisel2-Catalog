@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Street and garden",
+    "ru": "Улица и двор"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Street and yard things in the size of the player: hydrant, bins, signpost, bus stop, traffic light, road signs, barriers, cones, bike rack, advertising column, kiosk, ticket machine, flagpole, pump, well, planter, drinking fountain, bird bath, sundial, snowman, scarecrow, campfire.",
+    "ru": "Вещи для улицы и двора в рост игрока: гидрант, урны, указатель, остановка, светофор, дорожные знаки, шлагбаум, конусы, велопарковка, рекламная тумба, киоск, билетный автомат, флагшток, колонка, колодец, вазон, фонтанчик, купальня для птиц, солнечные часы, снеговик, пугало, костёр."
+  },
+  "tags": [
+    "street",
+    "garden",
+    "sign",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

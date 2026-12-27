@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Bathroom and sauna",
+    "ru": "Ванная и баня"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Bathroom things in the size of the player: claw-foot, built-in, round and wooden tubs, showers, basins and washstands, toilets, bidet, mirrors, towels, laundry basket, dressing table, sauna stove with benches, a barrel sauna, an outhouse.",
+    "ru": "Всё для ванной в рост игрока: ванна на львиных лапах, встроенная, круглая и деревянная купель, душевые, раковины и умывальники, унитазы, биде, зеркала, полотенца, корзина для белья, туалетный столик, банная печь с полком, баня-бочка, деревянный туалет."
+  },
+  "tags": [
+    "bathroom",
+    "sauna",
+    "furniture",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

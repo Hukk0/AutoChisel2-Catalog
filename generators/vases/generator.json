@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Vases, jugs and bouquets",
+    "ru": "Вазы, кувшины и букеты"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Greek amphorae, Chinese porcelain and bronze, garden and stone urns, square jars, jugs and bottles with painted patterns and flowers. Height is the vase itself in voxels, 16 per block, without flowers and stand.",
+    "ru": "Греческие амфоры, китайские фарфор и бронза, садовые и каменные урны, гранёные вазы, кувшины и бутылки с росписью и цветами. Высота — сама ваза в вокселях, 16 на блок, без цветов и подставки."
+  },
+  "tags": [
+    "vase",
+    "flower",
+    "pottery",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

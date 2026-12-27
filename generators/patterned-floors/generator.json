@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Patterned floors: parquet, tiles, mosaic",
+    "ru": "Узорные полы: паркет, плитка, мозаика"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Parquet, stone and glazed tiles, cobbles, a compass rose, a sun, a maze and a rune circle. Sizes are in voxels, 16 per block. With a border the pattern is fitted from the middle, so opposite sides are alike.",
+    "ru": "Паркет, каменная и глазурованная плитка, брусчатка, роза ветров, солнце, лабиринт и рунный круг. Размеры в вокселях, 16 на блок. Узор раскладывается от середины, поэтому края одинаковые."
+  },
+  "tags": [
+    "floor",
+    "parquet",
+    "tiles",
+    "mosaic",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

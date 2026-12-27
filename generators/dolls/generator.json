@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Little people (dolls)",
+    "ru": "Человечки (куклы)"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Dolls with a big head, one and a half blocks high: a cook, a knight, a witch, a spaceman, a pirate, a princess and many more. The hair, hat, clothes, pose and the thing in the hand can all be changed.",
+    "ru": "Куколки с большой головой, полтора блока ростом: повар, рыцарь, ведьма, космонавт, пират, принцесса и многие другие. Причёску, шапку, одежду, позу и вещь в руке можно менять."
+  },
+  "tags": [
+    "figure",
+    "doll",
+    "toy",
+    "cute"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

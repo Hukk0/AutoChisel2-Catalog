@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Clocks",
+    "ru": "Часы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Grandfather, mantel, cuckoo, wall and alarm clocks, a street clock on a post, a tower face, an astronomical clock, gears, a pocket watch, an hourglass and a sundial. Set any time; in the hourglass the minutes tell how much sand has run down. Height is in voxels, 16 per block.",
+    "ru": "Напольные, каминные, с кукушкой, настенные, будильник, уличные на столбе, башенный циферблат, астрономические, шестерёнки, карманные, песочные и солнечные. Время любое, в песочных минуты — сколько песка пересыпалось. Высота в вокселях, 16 на блок."
+  },
+  "tags": [
+    "clock",
+    "furniture",
+    "decor",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

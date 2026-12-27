@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "City walls and gates",
+    "ru": "Городские стены и ворота"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Walls, towers and gates of sixteen towns: Carcassonne, York, Rothenburg, Lübeck, Kraków, Tallinn, Constantinople, Xi'an, a Russian kremlin, a star fort, an ostrog and more. A gate, a stretch of wall, a corner, one tower or a whole ring. Towers, roofs, battlements, moat and ruins can be changed.",
+    "ru": "Стены, башни и ворота шестнадцати городов: Каркассон, Йорк, Ротенбург, Любек, Краков, Таллин, Константинополь, Сиань, русский кремль, звёздная крепость, острог и другие. Ворота, кусок стены, угол, башня или целое кольцо. Меняются башни, крыши, зубцы, ров и разрушенность."
+  },
+  "tags": [
+    "building",
+    "wall",
+    "gate",
+    "tower",
+    "fortress",
+    "medieval"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

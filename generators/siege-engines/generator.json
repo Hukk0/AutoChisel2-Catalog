@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Siege engines and cranes",
+    "ru": "Осадные машины и краны"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Medieval machines of timber: treadwheel crane, trebuchet, catapult, ballista, ram, siege tower, mantlet. Size is the height of the frame in voxels, 16 per block. Shoots to the front.",
+    "ru": "Средневековые деревянные машины: кран с топчаковым колесом, требушет, катапульта, баллиста, таран, осадная башня, щит на колёсах. Размер — высота рамы в вокселях, 16 на блок. Стреляют вперёд."
+  },
+  "tags": [
+    "weapons",
+    "siege",
+    "crane",
+    "medieval",
+    "machine"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

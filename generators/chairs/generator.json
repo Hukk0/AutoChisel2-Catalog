@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Chairs and armchairs",
+    "ru": "Стулья и кресла"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Thirty-odd seats in the size of the player: carved, Windsor and bentwood chairs, wicker chairs, bar stools, club and wing armchairs, a rocking chair, office and gaming chairs, deck chair, throne, hanging egg, diner booth, cinema seats, barber's chair, hammock, garden swing.",
+    "ru": "Больше тридцати сидений в рост игрока: резной, виндзорский и венский стулья, плетёные кресла, барные стулья, клубное кресло и кресло с ушами, качалка, офисное и игровое, шезлонг, трон, подвесное яйцо, диванчик из кафе, кресла кинотеатра, парикмахерское, гамак, садовые качели."
+  },
+  "tags": [
+    "furniture",
+    "chair",
+    "armchair",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Ships and boats",
+    "ru": "Корабли и лодки"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Sailing ships from the longship to the galleon, a junk, a sloop, a rowing boat, a gondola and an airship. Sails, flags, guns, rigging, name on the stern, water or a stand below. From a model for the shelf to a real ship: the length of the hull is in voxels, 16 per block.",
+    "ru": "Парусники от драккара до галеона, джонка, шлюп, шлюпка, гондола и летучий корабль. Паруса, флаги, пушки, снасти, имя на корме, вода или подставка внизу. От модели на полку до настоящего корабля: длина корпуса в вокселях, 16 на блок."
+  },
+  "tags": [
+    "ship",
+    "boat",
+    "sea",
+    "vehicle",
+    "model"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

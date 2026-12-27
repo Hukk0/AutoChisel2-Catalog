@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Musical instruments",
+    "ru": "Музыкальные инструменты"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Grand and upright piano, pipe organ, harp, violin, cello, guitars, lute, balalaika, accordion, drums, gong, gramophone and jukebox. Wood, metal and accent colours, lid, stool, sheet music, stand and an inscription. The size is the largest side in voxels, 16 per block.",
+    "ru": "Рояль, пианино, орган, арфа, скрипка, виолончель, гитары, лютня, балалайка, гармонь, барабаны, гонг, граммофон и музыкальный автомат. Дерево, металл и цвет отделки, крышка, стул, ноты, подставка и надпись. Размер — наибольшая сторона в вокселях, 16 на блок."
+  },
+  "tags": [
+    "music",
+    "instrument",
+    "piano",
+    "decor",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

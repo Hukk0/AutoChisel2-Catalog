@@ -1,0 +1,18 @@
+{
+  "name": {
+    "en": "Shops inside",
+    "ru": "Магазины внутри"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Twenty furnished shops in real size: clothes, shoes, flowers, toys, food, books, electronics, jewellery, a barber, a laundry, an art gallery and more. Everything is set for the size you choose; every variant is another one. Open in front, or closed with a shop front and your words on the sign.",
+    "ru": "Двадцать обставленных магазинов в натуральную величину: одежда, обувь, цветы, игрушки, продукты, книги, электроника, украшения, барбершоп, прачечная, галерея и другие. Всё встаёт под выбранный размер, каждый вариант – другой. Открыто спереди или закрыто, с витриной и своей надписью."
+  },
+  "tags": [
+    "room",
+    "shop",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Little houses",
+    "ru": "Домики"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Little houses: birdhouses and feeders, doghouse, cat tree, gingerbread, mushroom, teapot, pumpkin, boot and snail houses, lighthouse, hut on chicken legs, igloo, yurt, tree house, beehives, chicken coop, canal house, log cabin, church, chalet, barn, greenhouse, tent, fairy door.",
+    "ru": "Маленькие домики: скворечники и кормушки, собачья будка, когтеточка, пряничный, мухомор, чайник, тыква, башмак и улитка, маяк, избушка на курьих ножках, иглу, юрта, домик на дереве, ульи, курятник, дом у канала, изба, церквушка, шале, амбар, теплица, палатка, дверца для феи."
+  },
+  "tags": [
+    "house",
+    "miniature",
+    "birdhouse",
+    "cute",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Food and treats",
+    "ru": "Еда и сладости"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Food and treats: burger, hot dog, pizza, cakes, doughnuts, croissant, waffles, pancakes, ice cream, sushi, ramen, fries, tacos, cheese with a mouse, bread, fruit bowl, watermelon, pumpkin, roast chicken, fried eggs, coffee, sweets, soup, skewers, dumplings, breakfast tray.",
+    "ru": "Еда и сладости: бургер, хот-дог, пицца, торты, пончики, круассан, вафли, оладьи, мороженое, суши, рамен, картошка фри, тако, сыр с мышкой, хлеб, ваза с фруктами, арбуз, тыква, жареная курица, яичница, кофе, леденцы, борщ, шашлык, пельмени, завтрак на подносе."
+  },
+  "tags": [
+    "food",
+    "cake",
+    "kitchen",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

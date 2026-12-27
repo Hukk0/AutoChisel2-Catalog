@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Shop and café equipment",
+    "ru": "Магазин и кафе: оборудование"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Fittings for a shop, a café or a bar in the size of the player: counters and tills, pastry case, coffee machine, fridges, vending and claw machines, shelves with goods, clothes rails, shoes, flowers, bread, menu boards, jukebox, beer taps, pizza oven, fitting room, cash machine.",
+    "ru": "Обстановка для магазина, кафе или бара в рост игрока: прилавки и кассы, витрина с выпечкой, кофемашина, холодильники, торговый автомат и автомат с игрушками, стеллажи, вешалки, обувь, цветы, хлеб, меню, музыкальный автомат, пивные краны, печь для пиццы, примерочная, банкомат."
+  },
+  "tags": [
+    "shop",
+    "cafe",
+    "equipment",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

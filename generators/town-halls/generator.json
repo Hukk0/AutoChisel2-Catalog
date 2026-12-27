@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Town hall",
+    "ru": "Ратуша"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Town halls of many kinds: Flemish Gothic with a tower, a cloth hall with a belfry, Brick Gothic, Renaissance with arcades, Baroque, half-timbered, Nordic brick, French with pavilions, a Rococo palace. Bays, storeys, towers, gables, arcades, balconies and windows can be changed.",
+    "ru": "Ратуши разных видов: фламандская готика с башней, суконные ряды с дозорной башней, кирпичная готика, ренессанс с аркадами, барокко, фахверк, северный кирпич, французская с павильонами, дворец рококо. Меняются оси, этажи, башни, щипцы, аркады, балконы и окна."
+  },
+  "tags": [
+    "building",
+    "town hall",
+    "city",
+    "gothic",
+    "tower"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

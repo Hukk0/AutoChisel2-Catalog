@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Ancient temples",
+    "ru": "Античные храмы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Greek temples and their heirs after real plans, 28 kinds: Doric, Ionic and round ones, the Parthenon, a porch of maidens, a treasury, a great altar, an Etruscan temple, ruins. Columns, frieze, gables, colours, the god inside and the decay can be changed.",
+    "ru": "Храмы греков и их наследников по настоящим планам, 28 видов: дорические, ионические и круглые, Парфенон, портик кариатид, сокровищница, большой алтарь, этрусский храм, руины. Меняются колонны, фриз, фронтоны, цвета, бог внутри и разрушенность."
+  },
+  "tags": [
+    "building",
+    "temple",
+    "greek",
+    "ancient",
+    "ruins"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

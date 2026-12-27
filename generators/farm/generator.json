@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Farm",
+    "ru": "Ферма"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Farm buildings, 38 kinds: barns of boards, stone, logs and timber frame, a round one, farmhouses, a stable, a cowshed, a pigsty, a chicken coop, dovecotes, granaries, hay barns, silos, an apiary, wells, a wind pump, a kitchen garden, a paddock. Roofs, walls, doors, hay and fences can be changed.",
+    "ru": "Постройки фермы, 38 видов: амбары дощатые, каменные, рубленые и фахверковые, круглый амбар, фермерские дома, конюшня, коровник, свинарник, курятник, голубятни, житницы, сеновалы, силосные башни, пасека, колодцы, ветряк, огород, загон. Меняются крыши, стены, двери, сено и заборы."
+  },
+  "tags": [
+    "building",
+    "farm",
+    "barn",
+    "rural"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

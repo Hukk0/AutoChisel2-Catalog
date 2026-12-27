@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "Witches' and Gothic houses",
+    "ru": "Дома ведьм и готика"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "24 houses of witches and Gothic ones: a dark chapel, a hut on chicken legs, a house under a witch's hat, a hollow tree, a mushroom, a gingerbread house, a pumpkin, a potion shop, a Gothic villa, a mansion, an academy, a crypt. Bent roofs, pointed windows, rooms with cauldrons and potions.",
+    "ru": "24 дома ведьм и готических дома: тёмная часовня, избушка на курьих ножках, дом под шляпой ведьмы, дом в дупле, дом-гриб, пряничный домик, дом-тыква, лавка зелий, готическая вилла, особняк, академия, склеп. Кривые крыши, стрельчатые окна, комнаты с котлами и зельями."
+  },
+  "tags": [
+    "building",
+    "house",
+    "witch",
+    "gothic",
+    "fantasy",
+    "halloween"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

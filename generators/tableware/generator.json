@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Tableware, cups and souvenirs",
+    "ru": "Посуда, кубки и сувениры"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Small things for tables and shelves: cups, teapots, a samovar, wine and champagne, cocktails, candlesticks, lamp, plates, pans, knives, spices; trophies and awards; snow globe, jewelled egg, hourglass, crystal ball, musical box, piggy bank, magic lamp, crown, photo, lucky cat.",
+    "ru": "Мелочи для столов и полок: чашки, чайники, самовар, вино и шампанское, коктейли, подсвечники, лампа, тарелки, кастрюли, ножи, специи; кубки и призы; снежный шар, яйцо с камнями, песочные часы, хрустальный шар, музыкальная шкатулка, копилка, лампа джинна, корона, фото, манэки-нэко."
+  },
+  "tags": [
+    "tableware",
+    "kitchen",
+    "trophy",
+    "souvenir",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

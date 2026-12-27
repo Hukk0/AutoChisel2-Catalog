@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "House plants in pots",
+    "ru": "Комнатные растения в горшках"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Monstera, snake plant, cacti, ficus, palms, ferns, orchids, tulips, a lemon tree and thirty more plants, each grown by its own rule, in a pot, a basket, a cup, a box or hanging on ropes.",
+    "ru": "Монстера, сансевиерия, кактусы, фикус, пальмы, папоротник, орхидея, тюльпаны, лимонное дерево и ещё три десятка растений, каждое растёт по своим правилам: в горшке, корзине, чашке, ящике или в кашпо на верёвках."
+  },
+  "tags": [
+    "plant",
+    "flower",
+    "pot",
+    "decor",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

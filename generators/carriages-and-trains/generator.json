@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Carriages, trains and boats",
+    "ru": "Кареты, поезда и лодки"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Things to ride in the size of the player: royal and pumpkin coaches, a cab, a stagecoach, wagons, a caravan, Santa's sleigh, a rickshaw, bicycles, scooters, a motorcycle; a steam locomotive, a tram, a handcar, a mine cart; a rowing boat, a gondola, a submarine; palanquin and chariot.",
+    "ru": "На чём ездят, в рост игрока: королевская карета и карета-тыква, кэб, дилижанс, фургоны, кибитка, сани Деда Мороза, рикша, велосипеды, самокат, мотоцикл; паровоз, трамвай, дрезина, вагонетка; лодка, гондола, подводная лодка; паланкин и колесница."
+  },
+  "tags": [
+    "vehicle",
+    "carriage",
+    "train",
+    "boat",
+    "model"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

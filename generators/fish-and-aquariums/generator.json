@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Fish and aquariums",
+    "ru": "Рыбки и аквариумы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Goldfish, clownfish, angelfish, koi, sharks, whales, jellyfish, a turtle and other sea life: alone, on a stand, as a trophy on the wall, over a coral reef, in a bowl or in an aquarium with plants, stones and a castle.",
+    "ru": "Золотая рыбка, рыба-клоун, скалярия, карпы кои, акулы, киты, медузы, черепаха и другие обитатели моря: сами по себе, на подставке, трофеем на стене, над кораллами, в круглом или обычном аквариуме с растениями, камнями и замком."
+  },
+  "tags": [
+    "fish",
+    "aquarium",
+    "animal",
+    "sea",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

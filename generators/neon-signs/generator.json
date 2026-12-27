@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Neon signs",
+    "ru": "Неоновые вывески"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Signs of glowing tubes: any words and forty-five drawings from a coffee cup and a flamingo to a rocket and a skull. A frame of tube, an arrow with bulbs, a board, glass or bricks behind, chains, posts or a bracket, a cable with a plug. Some tubes may be burnt out.",
+    "ru": "Вывески из светящихся трубок: любые слова и сорок пять рисунков от чашки кофе и фламинго до ракеты и черепа. Рамка из трубки, стрелка с лампочками, доска, стекло или кирпич сзади, цепи, столбы или кронштейн, провод с вилкой. Часть трубок может не гореть."
+  },
+  "tags": [
+    "sign",
+    "neon",
+    "light",
+    "shop",
+    "modern"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Greenhouse",
+    "ru": "Теплица"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Greenhouses by the rules of the game: at full size the inside counts as a greenhouse room and crops get +5 °C. Put real doors into the openings. It starts at full size, about 550,000 voxels: raise \"Max voxels\" or take a smaller scale (a model without the effect).",
+    "ru": "Теплицы по правилам игры: в полный рост внутри получается комната-теплица, грядкам идёт +5 °C. В проёмы поставьте обычные двери. Сразу открывается в полный рост, около 550 тысяч вокселей: поднимите «Макс. вокселей» или возьмите меньший масштаб (макет без эффекта)."
+  },
+  "tags": [
+    "building",
+    "greenhouse",
+    "farm",
+    "garden",
+    "glass"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

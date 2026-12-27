@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Eastern fortress",
+    "ru": "Восточная крепость"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Fortresses of the East and the South, 10 kinds: a Rajput fort, a fort of Oman, a kasbah, a castle of Gondar, a dzong of Bhutan, Moorish, Persian and Arab ones. Walls, towers, roofs, rock, ruins and rooms can be changed. Full size is 13 to 35 million voxels: raise \"Max voxels\".",
+    "ru": "Крепости Востока и Юга, 10 видов: раджпутский форт, оманская крепость, касба, замок Гондэра, бутанский дзонг, мавританская, персидская и арабская. Меняются стены, башни, крыши, скала, разрушенность и комнаты. В полный рост 13–35 млн вокселей: поднимите «Макс. вокселей»."
+  },
+  "tags": [
+    "building",
+    "castle",
+    "fortress",
+    "eastern",
+    "desert"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

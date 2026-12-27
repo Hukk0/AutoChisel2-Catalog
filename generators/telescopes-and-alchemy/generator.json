@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Telescopes, globes, alchemy",
+    "ru": "Телескопы, глобусы, алхимия"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Things for a scholar's study: telescopes, a globe, an armillary sphere, a planetarium, a microscope, scales, a still, a furnace, a laboratory table, a skull with books. Size is the height in voxels, 16 per block.",
+    "ru": "Вещи для кабинета учёного: телескопы, глобус, армиллярная сфера, планетарий, микроскоп, весы, перегонный куб, печь алхимика, стол лаборатории, череп с книгами. Размер — высота в вокселях, 16 на блок."
+  },
+  "tags": [
+    "science",
+    "telescope",
+    "globe",
+    "alchemy",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

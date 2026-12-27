@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Playground and fair",
+    "ru": "Детская площадка и парк"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Playground and amusement park in the size of the player: swings, slide, see-saw, roundabout, climbing dome, monkey bars, sandpit, spring horse, play tower, climbing wall, rope pyramid, hopscotch, playhouse; a Ferris wheel, a carousel with horses, teacups, a swing boat, a bouncy castle.",
+    "ru": "Детская площадка и парк аттракционов в рост игрока: качели, горка, балансир, вертушка, купол для лазания, рукоход, песочница с грибком, качалка на пружине, игровая башня, скалодром, верёвочная пирамида, классики, домик; колесо обозрения, карусель с лошадками, «Чашки», качели-лодочка, надувной замок."
+  },
+  "tags": [
+    "playground",
+    "park",
+    "fair",
+    "street"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

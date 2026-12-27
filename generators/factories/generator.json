@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Factory",
+    "ru": "Фабрика"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Brick factories of the 19th and early 20th century: works with a boiler house, a weaving shed, a mill, a brewery, a power station, a foundry, an engine shed, a water tower, a pithead, a gasholder, a car works. Chimneys, towers, roofs, windows and the sign can be changed.",
+    "ru": "Кирпичные фабрики XIX и начала XX века: завод с котельной, ткацкий цех, прядильня, пивоварня, электростанция, литейный цех, паровозное депо, водонапорная башня, шахта с копром, газгольдер, автозавод и другие. Меняются трубы, башни, крыши, окна и надпись."
+  },
+  "tags": [
+    "building",
+    "factory",
+    "industrial",
+    "brick"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

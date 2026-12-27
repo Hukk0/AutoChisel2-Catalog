@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Monuments and memorials",
+    "ru": "Монументы и памятники"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Obelisks, rune stones, steles, a victory column, a sword in the stone, stone circles, totem poles, an Easter Island head, winged pillars, banner poles, an eternal flame, an anchor, hands that hold a gear, a globe or a dragon egg, carved idols. Height is in voxels, 16 per block.",
+    "ru": "Обелиски, рунные камни, стелы, колонна победы, меч в камне, каменные круги, тотемные столбы, голова с острова Пасхи, крылатый столп, знамёна, вечный огонь, якорь, руки с шестернёй, земным шаром или драконьим яйцом, резные идолы. Высота в вокселях, 16 на блок."
+  },
+  "tags": [
+    "monument",
+    "statue",
+    "obelisk",
+    "stone"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

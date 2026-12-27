@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Castle",
+    "ru": "Замок"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Whole castles of 27 kinds: hill castles, a wooden one on a mound, Norman towers, castles in a moat, a crusader fortress, castles of many lands, a kremlin, an ostrog. Walls, towers, gates, roofs, rock, ruins and rooms can be changed. Full size is 8 to 45 million voxels: raise \"Max voxels\".",
+    "ru": "Замки целиком, 27 видов: горные, деревянный на насыпи, нормандский донжон, замки во рву, крепость крестоносцев, замки разных стран, кремль, острог. Меняются стены, башни, ворота, крыши, скала, разрушенность и комнаты. В полный рост 8–45 млн вокселей: поднимите «Макс. вокселей»."
+  },
+  "tags": [
+    "building",
+    "castle",
+    "fortress",
+    "medieval"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

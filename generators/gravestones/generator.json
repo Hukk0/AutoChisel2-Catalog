@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Gravestones and tombs",
+    "ru": "Надгробия и кладбище"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Headstones, crosses, an angel, a tomb with a knight, a crypt, a coffin, or a whole graveyard of different ones. Any name can be carved; a slash begins a new line. Height is one stone in voxels, 16 per block.",
+    "ru": "Плиты, кресты, ангел, саркофаг с рыцарем, склеп, гроб или целое кладбище из разных. Можно вырезать любое имя, косая черта начинает новую строку. Высота — один камень в вокселях, 16 на блок."
+  },
+  "tags": [
+    "grave",
+    "cemetery",
+    "statue",
+    "stone",
+    "gothic"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

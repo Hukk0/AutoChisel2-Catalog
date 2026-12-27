@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Public buildings",
+    "ru": "Общественные здания"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Seventeen kinds of public buildings: theatres, an opera, stations with a glass train shed, a museum, a round library, a school, a bank, market halls, a fire station, a circus, an observatory, a parliament. Front, wings, domes, towers, roofs and the name can be changed; furnished inside.",
+    "ru": "Семнадцать видов общественных зданий: театры, опера, вокзалы со стеклянным дебаркадером, музей, круглая библиотека, школа, банк, рынки, пожарная часть, цирк, обсерватория, парламент. Меняются фасад, крылья, купола, башни, крыши и название; внутри своя обстановка."
+  },
+  "tags": [
+    "building",
+    "theatre",
+    "station",
+    "museum",
+    "city"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

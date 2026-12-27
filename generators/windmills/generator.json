@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Windmill",
+    "ru": "Ветряная мельница"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Dutch tower and smock mills, a post mill, a Greek mill with triangular sails, a Russian log mill and a small wind pump. Height is up to the cap in voxels, 16 per block: about 64 for a table model, 200 and more for a real mill.",
+    "ru": "Голландская башенная и шатровая, столбовая, греческая с треугольными парусами, русская рубленая и ветряной насос. Высота — до верха шапки в вокселях, 16 на блок: около 64 — макет на стол, 200 и больше — настоящая мельница."
+  },
+  "tags": [
+    "building",
+    "windmill",
+    "farm",
+    "rural"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

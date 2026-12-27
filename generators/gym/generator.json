@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Gym and sports",
+    "ru": "Спортзал и спорт"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Everything for a gym in the size of the player: treadmill, bike, bench press, squat rack, dumbbells, punching bags, rowing machine, wall bars, rings, pommel horse; a boxing ring, table tennis, billiards, table football, basketball, goal, darts, lockers, podium, skis and surfboards.",
+    "ru": "Всё для спортзала в рост игрока: беговая дорожка, велотренажёр, жим лёжа, силовая рама, гантели, груши, гребной тренажёр, шведская стенка, кольца, конь; ринг, теннисный стол, бильярд, настольный футбол, баскетбол, ворота, дартс, шкафчики, пьедестал, лыжи и сёрфборды."
+  },
+  "tags": [
+    "gym",
+    "sport",
+    "game",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

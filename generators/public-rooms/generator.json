@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Halls and public rooms",
+    "ru": "Залы и общественные комнаты"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Twenty-one furnished halls in real size: classroom, office, meeting room, gym, boxing hall, hospital ward, hotel room, museum, arcade, cinema, billiards, bank, laboratory, server room, throne hall, workshop, spa and more. Set for the size you choose; every variant is another one.",
+    "ru": "Двадцать один обставленный зал в натуральную величину: класс, офис, переговорная, тренажёрный и боксёрский залы, палата, номер отеля, музей, зал автоматов, кинотеатр, бильярдная, банк, лаборатория, серверная, тронный зал, цех, спа и другие. Встаёт под выбранный размер, каждый вариант – другой."
+  },
+  "tags": [
+    "room",
+    "hall",
+    "office",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Banners, flags and coats of arms",
+    "ru": "Знамёна, флаги и гербы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Heraldry put together from parts: 21 divisions of the field, 17 bands and crosses, 54 figures from lions to a gear, 12 colours. On a post, gonfalon, flagpole, standard, lances, a string of pennants, a carved coat of arms, a Roman vexillum, nobori or over a throne.",
+    "ru": "Геральдика по частям: 21 деление поля, 17 полос и крестов, 54 фигуры от льва до шестерни, 12 цветов. На столбе, гонфалоне, флагштоке, штандарте, копьях, гирлянде флажков, резном гербе, римском вексиллуме, нобори или над троном."
+  },
+  "tags": [
+    "banner",
+    "flag",
+    "heraldry",
+    "medieval",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

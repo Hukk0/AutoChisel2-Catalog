@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Shelves, lamps, partitions",
+    "ru": "Полки, лампы, перегородки"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Seventy parts of a room in real size: tables, wall shelves with bottles, books and shoes, cupboards, boards and maps, hanging lamps, screens and columns, plants, a sink and a hob for a counter.",
+    "ru": "Семьдесят частей комнаты в натуральную величину: столы, полки с бутылками, книгами и обувью, шкафы, доски и карты, подвесные лампы, ширмы и колонны, растения, мойка и плита для столешницы."
+  },
+  "tags": [
+    "furniture",
+    "shelf",
+    "lamp",
+    "table",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Fairy-tale castle",
+    "ru": "Сказочный замок"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Fairy-tale castles, 13 kinds: slender towers on a crag, castles of a princess, a dark lord, a vampire and elves, a school of wizards, castles of ice, of sand, on an island in the air. Walls, towers, roofs, ruins and rooms can be changed. Full size is 14 to 45 million voxels: raise \"Max voxels\".",
+    "ru": "Сказочные замки, 13 видов: стройные башни на утёсе, замки принцессы, тёмного властелина, вампира и эльфов, школа волшебников, замки изо льда, из песка, на летающем острове. Меняются стены, башни, крыши, руины и комнаты. В полный рост 14–45 млн вокселей: поднимите «Макс. вокселей»."
+  },
+  "tags": [
+    "building",
+    "castle",
+    "fantasy",
+    "fairy tale",
+    "magic"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

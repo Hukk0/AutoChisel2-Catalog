@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Church, cathedral",
+    "ru": "Церковь, собор"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Churches of twelve kinds, from a chapel to a cathedral with flying buttresses: naves, transepts, apses, towers, spires, traceried windows, vaults inside. Bays, towers, domes, windows and roofs can be changed. A full-size cathedral is 10 to 25 million voxels: raise \"Max voxels\".",
+    "ru": "Храмы двенадцати видов, от часовни до собора с аркбутанами: нефы, трансепты, апсиды, башни, шпили, окна с узором, своды внутри. Меняются пролёты, башни, купола, окна и крыши. Собор в полный рост – 10–25 млн вокселей: поднимите «Макс. вокселей»."
+  },
+  "tags": [
+    "building",
+    "church",
+    "cathedral",
+    "gothic"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

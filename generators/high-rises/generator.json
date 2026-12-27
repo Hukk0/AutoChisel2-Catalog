@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Tower blocks and skyscrapers",
+    "ru": "Многоэтажки и небоскрёбы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Tall buildings of 25 kinds: panel houses, a house on legs, a stepped hotel, an unfinished frame with a crane, a brick house with fire escapes, skyscrapers of the thirties, a Stalin tower, glass slabs, a twisted tower, twin towers. With rooms inside. Full size is large: raise \"Max voxels\".",
+    "ru": "Высокие дома, 25 видов: панельные дома, дом на ножках, ступенчатая гостиница, недостроенный каркас с краном, кирпичный дом с пожарными лестницами, небоскрёбы тридцатых, высотка, стеклянные пластины, закрученная башня, башни-близнецы. Внутри комнаты. Для полного роста поднимите «Макс. вокселей»."
+  },
+  "tags": [
+    "building",
+    "skyscraper",
+    "tower",
+    "city",
+    "modern"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

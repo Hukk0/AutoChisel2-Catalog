@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Workshops and machines",
+    "ru": "Мастерские и механизмы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Forge, anvil, grindstone, carpenter's bench, loom, spinning wheels, potter's wheel, kiln, printing press, water wheels, trip hammer, sawmill, millstones, beam engine, tannery, dye works, cooper's shop, crane, metal lathe, sewing machine. Wood, metal, roof, ground and sign can be changed.",
+    "ru": "Кузница, наковальня, точило, верстак, ткацкий станок, прялки, гончарный круг, печь, печатный станок, водяные колёса, водяной молот, пилорама, жернова, паровая машина, кожевня, красильня, бондарня, кран, токарный станок, швейная машина. Меняются дерево, металл, навес, земля и вывеска."
+  },
+  "tags": [
+    "workshop",
+    "forge",
+    "machine",
+    "tools",
+    "medieval"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

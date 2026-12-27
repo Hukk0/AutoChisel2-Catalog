@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Armoury: weapons, shields, armour",
+    "ru": "Оружейная: оружие, щиты, доспехи"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Everything for an armoury and a knights' hall: racks, boards and barrels with weapons, crossed blades behind a shield, trophies, coats of arms, helmets, whole suits of armour, a sword in the stone. 47 weapons; the time and people choose the look, each part can be chosen apart.",
+    "ru": "Всё для оружейной и рыцарского зала: стойки, щиты и бочки с оружием, скрещённые клинки за щитом, трофеи, гербы, шлемы, целые доспехи, меч в камне. 47 видов оружия; эпоха подбирает облик, но каждую часть можно выбрать отдельно."
+  },
+  "tags": [
+    "weapons",
+    "armour",
+    "shield",
+    "medieval",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

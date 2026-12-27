@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Buildings of the Roman Empire",
+    "ru": "Здания Римской империи"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Temples, baths, arenas, arches, houses, forts and tombs of the Roman Empire, with rooms and stairs inside. Columns, walls, roof, ornament, colours and decay can be changed. It starts at full size, about 3 million voxels: raise \"Max voxels\" or take a smaller scale.",
+    "ru": "Храмы, термы, арены, арки, дома, лагеря и гробницы Римской империи, внутри залы и лестницы. Меняются колонны, кладка, крыша, украшения, цвета и разрушения. Сразу открывается в полный рост, около 3 млн вокселей: поднимите «Макс. вокселей» или уменьшите масштаб."
+  },
+  "tags": [
+    "building",
+    "roman",
+    "temple",
+    "ancient",
+    "ruins"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

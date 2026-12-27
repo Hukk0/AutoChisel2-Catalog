@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Doors and gates",
+    "ru": "Двери и ворота"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Doors with their surrounds: Georgian, Gothic, palace, barn, castle gates with a portcullis, a moon gate, Moorish, Art Nouveau, Art Deco, a vault, a round burrow door, a dwarven gate, wrought iron and more. Opening, surround and top window mix freely; closed, ajar or open.",
+    "ru": "Двери вместе с порталом: георгианская, готическая, дворцовая, амбарная, замковые ворота с решёткой, лунные ворота, мавританская, модерн, ар-деко, сейф, круглая дверь норы, ворота гномов, кованые и другие. Проём, обрамление и верхнее окно смешиваются; закрыта, приоткрыта или открыта."
+  },
+  "tags": [
+    "door",
+    "gate",
+    "entrance",
+    "architecture"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

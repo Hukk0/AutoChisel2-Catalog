@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Home furniture",
+    "ru": "Мебель для дома"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Furniture with things on it, in the size of the player: beds, wardrobes, chest of drawers, bookcase, desk, sofas, tables, sideboard, television, lamp, coat stand, mirror, aquarium, dog in its bed, wine rack, kitchen units, island, pantry shelf, rug.",
+    "ru": "Мебель с вещами на ней, в рост игрока: кровати, шкафы, комод, стеллаж с книгами, письменный стол, диваны, столы, сервант, телевизор, торшер, вешалка, зеркало, аквариум, собака на лежанке, винный стеллаж, кухонный гарнитур, остров, полка с припасами, ковёр."
+  },
+  "tags": [
+    "furniture",
+    "bed",
+    "table",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

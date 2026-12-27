@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "City houses",
+    "ru": "Городские дома"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Rows of old city houses of sixteen kinds: Amsterdam, Bruges, Lübeck, Brussels, Telč, Riga, Copenhagen, London, Paris, Venice, Tyrol, Edinburgh and more. One to six houses, alike or different. Gables, roofs, shops, arcades, bay windows, balconies and wall patterns can be changed.",
+    "ru": "Ряды старых городских домов, шестнадцать видов: Амстердам, Брюгге, Любек, Брюссель, Телч, Рига, Копенгаген, Лондон, Париж, Венеция, Тироль, Эдинбург и другие. От одного до шести домов, одинаковых или разных. Меняются щипцы, крыши, лавки, аркады, эркеры, балконы и узоры стен."
+  },
+  "tags": [
+    "building",
+    "house",
+    "city",
+    "old town"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

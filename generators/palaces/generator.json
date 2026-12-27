@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Palace, station, department store",
+    "ru": "Дворец, вокзал, универмаг"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Grand buildings with every window drawn: a department store, a railway station, a royal palace, a grand hotel, an opera house, a museum, a parliament with a dome, a town hall, a château and more. The size is set by the width of one window bay; bays, storeys, corners, centre and roof are free.",
+    "ru": "Парадные здания, где прорисовано каждое окно: универмаг, вокзал, королевский дворец, гранд-отель, опера, музей, парламент с куполом, ратуша, замок на Луаре и другие. Размер задаёт ширина оконного шага; число окон, этажи, углы, центр и крыша свободны."
+  },
+  "tags": [
+    "building",
+    "palace",
+    "station",
+    "city",
+    "classical"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

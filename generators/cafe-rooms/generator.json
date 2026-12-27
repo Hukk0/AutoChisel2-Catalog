@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Cafés and restaurants inside",
+    "ru": "Кафе и рестораны внутри"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Furnished places to eat in real size: a coffee shop, an oriental café, a Japanese bar, a pizzeria, a diner, a pub, a tea house and more. Counter, shelves, tables and lamps are set for the size you choose, every variant is another one. Open like a stage or closed with a shop front.",
+    "ru": "Обставленные заведения в натуральную величину: кофейня, восточное кафе, японский бар, пиццерия, дайнер, паб, чайная и другие. Стойка, полки, столики и лампы встают под выбранный размер, каждый вариант – другой. Открыто спереди, как сцена, или закрыто, с витриной."
+  },
+  "tags": [
+    "room",
+    "cafe",
+    "restaurant",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Golems, automatons, armour",
+    "ru": "Големы, автоматоны, доспехи"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Guards for halls and gates: a bronze automaton, a battle machine, stone, furnace, crystal and wooden golems, knight and samurai armour, a clay warrior, a skeleton, a tin robot, a scarecrow, a snowman. Pose, weapon, base and colours are chosen. Height in voxels, 16 per block.",
+    "ru": "Стражи залов и ворот: бронзовый автоматон, боевая машина, каменный, печной, кристальный и древесный големы, рыцарские и самурайские доспехи, глиняный воин, скелет, жестяной робот, пугало, снеговик. Поза, оружие, подставка и цвета на выбор. Высота в вокселях, 16 на блок."
+  },
+  "tags": [
+    "statue",
+    "golem",
+    "robot",
+    "armour",
+    "fantasy"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

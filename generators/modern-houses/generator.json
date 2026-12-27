@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Modern house",
+    "ru": "Современный дом"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Houses of the 20th and 21st century, 36 kinds: villas by the sea, a glass pavilion, a house over a waterfall, Bauhaus, mid-century houses, an A-frame, containers, a tiny house, a bungalow, a dacha, a house under a hill of grass. Storeys, roofs, windows, terrace, pool and rooms can be changed.",
+    "ru": "Дома XX и XXI века, 36 видов: виллы у моря, стеклянный павильон, дом над водопадом, баухаус, дома середины века, дом-шалаш, контейнеры, домик на колёсах, бунгало, дача, дом под травяным холмом и другие. Меняются этажи, крыши, окна, терраса, бассейн и обставленные комнаты."
+  },
+  "tags": [
+    "building",
+    "house",
+    "villa",
+    "modern"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

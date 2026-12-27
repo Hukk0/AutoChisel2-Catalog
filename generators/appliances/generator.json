@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Household and office machines",
+    "ru": "Бытовая и офисная техника"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Machines for the house and the office in the size of the player: fridges, cookers, microwave, toaster, washing machine, vacuum cleaners, sewing machines, fans, heaters, radio, telephone, computers, printer, typewriter, cameras, stereo, generator, lawn mower, server rack.",
+    "ru": "Техника для дома и офиса в рост игрока: холодильники, плиты, микроволновка, тостер, стиральная машина, пылесосы, швейные машинки, вентиляторы, обогреватели, радио, телефон, компьютеры, принтер, печатная машинка, фотоаппараты, музыкальный центр, генератор, газонокосилка, серверная стойка."
+  },
+  "tags": [
+    "appliances",
+    "kitchen",
+    "office",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

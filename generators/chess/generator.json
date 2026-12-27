@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Chess and draughts",
+    "ru": "Шахматы и шашки"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "A board with the pieces set up or in a famous final position, a single piece of any size, draughts. The square size sets everything: a king is about 1.7 squares tall. 16 voxels = 1 block, so 16 gives one block per square.",
+    "ru": "Доска с расставленными фигурами или с финалом знаменитой партии, одна фигура любого размера, шашки. Всё задаёт размер клетки: король высотой примерно 1,7 клетки. 16 вокселей = 1 блок, при 16 одна клетка занимает один блок."
+  },
+  "tags": [
+    "chess",
+    "game",
+    "board",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

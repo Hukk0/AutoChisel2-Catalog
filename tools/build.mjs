@@ -11,7 +11,7 @@ import { checkMeta } from './meta.mjs';
 import { Grid, drawPreview } from './preview.mjs';
 
 const MAX_FILE = 5 << 20;
-const MAX_SCRIPT = 256 << 10;
+const MAX_SCRIPT = 512 << 10;
 const LIMITS = { cells: 2_000_000, rawBytes: 256 << 20, side: 16384 };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

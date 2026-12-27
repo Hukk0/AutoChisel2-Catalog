@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Toys and nursery",
+    "ru": "Игрушки и детская"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Toys and nursery things: teddy bear, rocking horse, nutcracker, nesting dolls, tin robot, wooden train, building blocks, stacking rings, abacus, jack-in-the-box, humming top, puppet theatre, dolls' house, kite, toy box, balloons, arcade and pinball machines, cot, cradle, baby carriage, play tent.",
+    "ru": "Игрушки и вещи для детской: плюшевый мишка, лошадка-качалка, щелкунчик, матрёшки, жестяной робот, деревянный поезд, кубики, пирамидка, счёты, чёртик из табакерки, юла, кукольный театр и домик, воздушный змей, ящик с игрушками, шары, игровой автомат и пинбол, кроватка, колыбель, коляска, вигвам."
+  },
+  "tags": [
+    "toy",
+    "nursery",
+    "game",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Stained glass windows",
+    "ru": "Витражи и готические окна"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Pictures of coloured glass in lead, in a Gothic, round or straight frame. The stone tracery is worked out by itself from the number of lights. Sizes are the opening in voxels, 16 per block.",
+    "ru": "Картины из цветного стекла в свинце, в готической, круглой или прямой раме. Каменный узор переплёта складывается сам из числа створок. Размеры — проём в вокселях, 16 на блок."
+  },
+  "tags": [
+    "window",
+    "stained glass",
+    "gothic",
+    "picture",
+    "decor"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

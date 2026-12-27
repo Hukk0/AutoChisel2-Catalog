@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Cellar and stores",
+    "ru": "Погреб, бочки и припасы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Barrels in a pyramid, on racks or standing, a giant tun, racks for bottles, crates and sacks with goods, a wine press, a larder with cheeses and hams, amphorae, a tavern bar and a whole vaulted wine cellar. Rows, tiers, size of the barrels, wood, hoops, goods and a brand on the lids.",
+    "ru": "Бочки пирамидой, на стеллажах и стоячие, огромная бочка, стеллажи для бутылок, ящики и мешки с товаром, винный пресс, кладовая с сырами и окороками, амфоры, стойка таверны и целый сводчатый винный погреб. Ряды, ярусы, размер бочек, дерево, обручи, товар и клеймо на крышках."
+  },
+  "tags": [
+    "cellar",
+    "barrel",
+    "storage",
+    "tavern",
+    "medieval"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

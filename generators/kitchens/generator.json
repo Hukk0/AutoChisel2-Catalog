@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Kitchens",
+    "ru": "Кухни"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "A fitted kitchen in one piece: straight, corner, U-shaped or with an island. Six styles from a rustic one with a hearth to a modern one, stoves, sinks, refrigerators, wall cabinets or shelves with dishes, tiles, a window and kitchen things. In the scale of the game: 16 voxels are one block.",
+    "ru": "Кухонный гарнитур целиком: прямой, угловой, буквой П или с островом. Шесть стилей от деревенского с очагом до современного, плиты (чугунная, очаг, газовая, русская печь), мойки, холодильники, шкафчики или полки с посудой, плитка, окно и утварь. В масштабе игры: 16 вокселей — один блок."
+  },
+  "tags": [
+    "kitchen",
+    "furniture",
+    "room",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

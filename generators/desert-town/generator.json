@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Desert town",
+    "ru": "Город в пустыне"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Buildings of the desert, 28 kinds: clay houses, a governor's palace, tower houses of Sanaa and Shibam, a riad, wind towers, Nubian and beehive houses, mosques, a caravanserai, a bazaar, a bath house, a town gate, tents. Arches, lattices, domes, minarets, ornament and rooms can be changed.",
+    "ru": "Постройки пустыни, 28 видов: глиняные дома, дворец правителя, дома-башни Саны и Шибама, риад, дом с ветроловами, нубийские и купольные дома, мечети, караван-сарай, базар, баня, городские ворота, шатры. Меняются арки, решётки, купола, минареты, орнамент и комнаты."
+  },
+  "tags": [
+    "building",
+    "house",
+    "desert",
+    "mosque",
+    "eastern"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

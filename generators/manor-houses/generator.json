@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Manor house, villa, château",
+    "ru": "Особняк, вилла, шато"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Houses in nine styles with towers, bay windows, terraces, dormers and a conservatory, hollow, with floors and stairs inside. Sizes are in blocks of the full-size house; the scale makes a doll's house or a table model of it. A full-size house needs a higher \"Max voxels\" in the settings.",
+    "ru": "Дома в девяти стилях: башни, эркеры, террасы, слуховые окна, зимний сад; внутри этажи и лестницы. Размеры — в блоках дома в полный рост, масштаб делает из него кукольный дом или макет на стол. Для полного роста поднимите «Макс. вокселей» в настройках."
+  },
+  "tags": [
+    "building",
+    "house",
+    "manor",
+    "villa"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

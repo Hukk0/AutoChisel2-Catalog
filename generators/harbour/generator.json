@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Harbour",
+    "ru": "Порт"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Harbour buildings, 25 kinds: a treadwheel crane, a crane gate, a fish hall, warehouses, cabins on stilts, a boathouse, a hull on a slipway, a wreck, piers, a container crane, a sea fort, a beach bar, a lifeguard tower, a lock. Length, storeys, roofs, goods, boats and lamps can be changed.",
+    "ru": "Портовые постройки, 25 видов: кран с ходовым колесом, ворота-кран, рыбный ряд, склады, домики на сваях, лодочный сарай, корпус на стапеле, обломки корабля, причалы, контейнерный кран, морской форт, пляжный бар, башня спасателей, шлюз. Меняются длина, этажи, крыши, товар, лодки и фонари."
+  },
+  "tags": [
+    "building",
+    "harbour",
+    "sea",
+    "crane",
+    "pier"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

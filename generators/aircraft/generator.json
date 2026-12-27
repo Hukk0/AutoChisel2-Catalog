@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Aircraft and spacecraft",
+    "ru": "Самолёты и ракеты"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Models of flying machines: biplane, triplane, wartime and jet fighters, airliner, glider, seaplane, helicopter, hot-air balloon, airship, flying ship, retro rocket, shuttle on the pad, moon lander, flying saucer, satellite, quadcopter, paper plane, parachutist, Leonardo's machine, hang glider.",
+    "ru": "Модели всего, что летает: биплан, триплан, истребители, лайнер, планёр, гидросамолёт, вертолёт, воздушный шар, дирижабль, летучий корабль, ретро-ракета, шаттл на старте, лунный модуль, летающая тарелка, спутник, квадрокоптер, бумажный самолётик, парашютист, машина Леонардо, дельтаплан."
+  },
+  "tags": [
+    "aircraft",
+    "plane",
+    "vehicle",
+    "space",
+    "model"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

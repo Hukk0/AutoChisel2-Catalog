@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Old houses: half-timbered, inns, cottages",
+    "ru": "Старинные дома: фахверк, таверны, коттеджи"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Half-timbered and country houses of many lands: inns, cottages, town houses, farmhouses, mills. Hollow, with floors and stairs. Plan, storeys, frame, windows, roof and additions can be changed. It starts at full size, about 2.8 million voxels: raise \"Max voxels\" or take a smaller scale.",
+    "ru": "Фахверковые и сельские дома разных стран: таверны, коттеджи, городские дома, усадьбы, мельницы. Внутри этажи и лестницы. Меняются план, этажи, каркас, окна, крыша, пристройки. Сразу открывается в полный рост, около 2,8 млн вокселей: поднимите «Макс. вокселей» или уменьшите масштаб."
+  },
+  "tags": [
+    "building",
+    "house",
+    "half-timbered",
+    "tavern",
+    "medieval"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

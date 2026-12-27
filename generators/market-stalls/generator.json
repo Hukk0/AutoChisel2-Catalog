@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Market stall",
+    "ru": "Рыночный прилавок"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Stalls of a market or a fair: under an awning, a pavilion, a wooden booth, a barrow, a merchant's wagon, a carpet under a parasol, a Japanese yatai, a boat, a medieval arch. 28 kinds of goods on the counter and around in sacks and crates; roof, pattern, colours, lights and sign can be changed.",
+    "ru": "Прилавки рынка и ярмарки: под навесом, шатёр, деревянная будка, тележка, фургон торговца, ковёр под зонтом, японский ятай, лодка, средневековая арка. 28 видов товара на прилавке и вокруг в мешках и ящиках; меняются крыша, рисунок, цвета, огни и вывеска."
+  },
+  "tags": [
+    "market",
+    "shop",
+    "stall",
+    "medieval",
+    "street"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

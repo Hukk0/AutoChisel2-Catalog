@@ -1,0 +1,20 @@
+{
+  "name": {
+    "en": "Malls, museums, high tech",
+    "ru": "ТЦ, музеи и хай-тек"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Big buildings of our time, 26 kinds: malls, an arcade, a supermarket, a car showroom, a cinema, museums, a glass pyramid, a concert hall of shells, an airport, a petrol station, a stadium, an ice rink, a pool, a hospital, a car park. Inside are shops, moving stairs, lifts, galleries and seats.",
+    "ru": "Большие современные здания, 26 видов: торговые центры, пассаж, супермаркет, автосалон, кинотеатр, музеи, стеклянная пирамида, концертный зал из раковин, аэропорт, заправка, стадион, каток, бассейн, больница, парковка. Внутри магазины, эскалаторы, лифты, галереи и ряды кресел."
+  },
+  "tags": [
+    "building",
+    "mall",
+    "museum",
+    "city",
+    "modern"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

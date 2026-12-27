@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Cannon",
+    "ru": "Пушка"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Guns from the medieval bombard to the Gatling: ship, field, fortress, mortar, monument. Size is the length of the barrel in voxels, 16 per block. The muzzle looks to the front.",
+    "ru": "Орудия от средневековой бомбарды до картечницы: корабельные, полевые, крепостные, мортира, памятник. Размер — длина ствола в вокселях, 16 на блок. Дуло смотрит вперёд."
+  },
+  "tags": [
+    "weapons",
+    "cannon",
+    "siege",
+    "medieval"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

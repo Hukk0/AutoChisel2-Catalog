@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Fireplaces and stoves",
+    "ru": "Камины и печи"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Marble, Gothic, Victorian, rustic and brick fireplaces, a Russian stove, a tiled stove and an iron one, with fire, tools and things on the shelf. Sizes are in voxels, 16 per block; the back stands against the wall.",
+    "ru": "Камины: мраморные, готический, викторианский, из дикого камня, кирпичный; русская печь, изразцовая печь, буржуйка. С огнём, инструментом и вещами на полке. Размеры — в вокселях, 16 на блок; задняя сторона — к стене."
+  },
+  "tags": [
+    "fireplace",
+    "stove",
+    "furniture",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

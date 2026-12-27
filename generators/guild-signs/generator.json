@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Guild and shop signs",
+    "ru": "Вывески ремёсел и лавок"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Hanging signs in the round: the smith's anvil, the baker's pretzel, the barber's pole, a boot, a key, a tankard and many more. The thing itself on chains, or carved on a board, a shield or a banner; iron, timber, vine or dragon brackets, a post in the ground, a name below.",
+    "ru": "Объёмные висячие вывески: наковальня кузнеца, крендель пекаря, столб цирюльника, сапог, ключ, кружка и много других. Сам предмет на цепях либо рельеф на доске, щите или полотнище; кованый, деревянный кронштейн, лоза, дракон или столб в земле, снизу табличка с названием."
+  },
+  "tags": [
+    "sign",
+    "shop",
+    "medieval",
+    "street"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

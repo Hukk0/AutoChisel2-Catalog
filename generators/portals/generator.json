@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Portals and magic gates",
+    "ru": "Порталы и волшебные врата"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "A gate to another world: an obsidian frame, a stone ring with signs, Gothic gates, a living tree, crystals, a rusty machine, a mirror, a ruin, a serpent. The veil inside can swirl, ripple or show another land. Height is in voxels, 16 per block.",
+    "ru": "Врата в другой мир: рама из обсидиана, каменное кольцо со знаками, готические врата, живое дерево, кристаллы, ржавый механизм, зеркало, руины, змей. Завеса внутри закручивается, идёт кругами или показывает другую страну. Высота в вокселях, 16 на блок."
+  },
+  "tags": [
+    "portal",
+    "gate",
+    "magic",
+    "fantasy"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

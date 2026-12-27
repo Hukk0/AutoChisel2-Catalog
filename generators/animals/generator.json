@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Animals and birds",
+    "ru": "Животные и птицы"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Statues and figures of animals: they stand, walk, sit, lie, rear up or leap. In natural colours with several coats, or as a statue of marble, bronze, jade and other materials, on a pedestal or on grass. The size is the longest side in voxels, 16 per block.",
+    "ru": "Фигуры и статуи животных: стоят, идут, сидят, лежат, встают на дыбы или прыгают. В природных цветах с разными окрасами или статуей из мрамора, бронзы, нефрита и других материалов, на постаменте или на траве. Размер — самая длинная сторона в вокселях, 16 на блок."
+  },
+  "tags": [
+    "animal",
+    "bird",
+    "statue",
+    "figure"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Japanese castle",
+    "ru": "Японский замок"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Japanese castles of 17 kinds: white, black and golden keeps with small keeps, gates, walls and corner towers, a red palace of Okinawa, a wooden fort. Stone feet, roofs, gables, windows and walls can be changed. Full size is 5 to 40 million voxels, with rooms inside: raise \"Max voxels\".",
+    "ru": "Японские замки, 17 видов: белые, чёрные и золотые главные башни с малыми башнями, воротами и оградами, красный дворец Окинавы, деревянный форт. Меняются цоколи, крыши, фронтоны, окна и стены. В полный рост 5–40 млн вокселей, внутри комнаты: поднимите «Макс. вокселей»."
+  },
+  "tags": [
+    "building",
+    "castle",
+    "japanese",
+    "medieval"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}

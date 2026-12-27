@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Carpets, rugs and skins",
+    "ru": "Ковры, половики и шкуры"
+  },
+  "author": "Hukko",
+  "description": {
+    "en": "Persian, Turkmen and prayer rugs, kilims, Berber and modern carpets, village runners, round rugs and skins of animals. Lies on the floor, hangs on a wall or is half rolled up. Sizes in voxels, 16 per block.",
+    "ru": "Персидские, туркменские и молитвенные ковры, килимы, берберские и современные, деревенские половики, круглые ковры и шкуры. Лежат на полу, висят на стене или наполовину скатаны. Размеры в вокселях, 16 на блок."
+  },
+  "tags": [
+    "carpet",
+    "floor",
+    "decor",
+    "interior"
+  ],
+  "added": "2026-12-27",
+  "turn": 180
+}
