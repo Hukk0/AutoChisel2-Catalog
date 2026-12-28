@@ -37,6 +37,19 @@ const models = index.models.map(m => {
   const p = r.palette;
   return { ...said(m), turn: of('models', m.id, 'model.json').turn || 0, voxels: r.voxels, box: [...r.min, ...r.max], palette: Array.from({ length: 256 }, (_, i) => p[i * 4] << 16 | p[i * 4 + 1] << 8 | p[i * 4 + 2]) };
 });
+// A changed file gets a new address: browsers keep the old one for a while otherwise, and old and new parts would meet.
+const stamp = {};
+for (const [file, inside] of [['style.css', []], ['view.js', []], ['engine.js', []], ['app.js', ['./view.js', 'engine.js']], ['index.html', ['style.css', 'app.js']]]) {
+  const p = path.join(made, file);
+  let text = fs.readFileSync(p, 'utf8');
+  for (const name of inside) {
+    const parts = text.split(new RegExp(`(["'])${name.replace(/\./g, '\\.')}\\1`));
+    if (parts.length !== 3) throw new Error(`${file} should name ${name} once`);
+    text = parts[0] + parts[1] + name + '?v=' + stamp[path.basename(name)] + parts[1] + parts[2];
+  }
+  fs.writeFileSync(p, text);
+  stamp[file] = crypto.createHash('sha1').update(text).digest('hex').slice(0, 8);
+}
 fs.writeFileSync(path.join(made, 'catalog.json'), JSON.stringify({ generators, models }));
 for (const f of fs.readdirSync(made)) if (fs.existsSync(path.join(site, f))) throw new Error('taken in site/: ' + f);
 for (const f of fs.readdirSync(made)) fs.cpSync(path.join(made, f), path.join(site, f), { recursive: true });
