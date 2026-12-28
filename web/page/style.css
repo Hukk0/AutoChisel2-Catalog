@@ -28,12 +28,19 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px;letter-spacing
 .parts span{font-size:14px;color:var(--soft);background:var(--bg);border-radius:20px;padding:0 9px}
 .none a{color:var(--act)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.chips button{border:0;border-radius:20px;background:var(--card);color:var(--soft);font-family:inherit;font-weight:600;font-size:15px;line-height:1.4;padding:7px 15px;cursor:pointer}
-.chips button:hover{color:var(--ink)}.chips [aria-pressed=true]{background:#5a4730;color:#ffe2c2}
+.chips a,.chips button{border:0;text-decoration:none;border-radius:20px;background:var(--card);color:var(--soft);font-family:inherit;font-weight:600;font-size:15px;line-height:1.4;padding:7px 15px;cursor:pointer}
+.chips a:hover,.chips button:hover{color:var(--ink)}.chips [aria-current]{background:#5a4730;color:#ffe2c2}
+.chips span{margin-left:7px;font-weight:400;font-size:13px;opacity:.75}.chips button{background:var(--card2);color:var(--ink)}
+.chips.all{max-height:46vh;overflow:auto;align-content:flex-start}
+.tags{display:flex;flex-wrap:wrap;gap:0 9px;font-size:14px;line-height:1.75}.tags:empty{display:none}
+.tag{color:var(--soft);text-decoration:none}.tag:hover{color:var(--act);text-decoration:underline}
+aside .tags{font-size:15px;gap:2px 11px;margin:-8px 0 18px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-.tile{display:block;background:var(--card);border-radius:14px;padding:12px 14px 14px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.tile{position:relative;display:block;background:var(--card);border-radius:14px;padding:12px 14px 14px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
 .tile:hover{background:var(--card2)}
 .tile img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0 0 8px}
+.tile .name{display:block;color:inherit;text-decoration:none}.tile .name::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tile .tags{position:relative;width:fit-content;margin-top:5px;font-weight:400}
 .tile small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
 .none{color:var(--soft)}
 /* one */

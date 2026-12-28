@@ -39,7 +39,7 @@ const models = index.models.map(m => {
 });
 // A changed file gets a new address: browsers keep the old one for a while otherwise, and old and new parts would meet.
 const stamp = {};
-for (const [file, inside] of [['style.css', []], ['view.js', []], ['engine.js', []], ['app.js', ['./view.js', 'engine.js']], ['index.html', ['style.css', 'app.js']]]) {
+for (const [file, inside] of [['style.css', []], ['view.js', []], ['tags.js', []], ['engine.js', []], ['app.js', ['./view.js', './tags.js', 'engine.js']], ['index.html', ['style.css', 'app.js']]]) {
   const p = path.join(made, file);
   let text = fs.readFileSync(p, 'utf8');
   for (const name of inside) {
