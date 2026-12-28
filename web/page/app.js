@@ -1,7 +1,7 @@
 import { View } from './view.js';
 const $ = s => document.querySelector(s), root = document.documentElement, L = (en, ru) => root.lang === 'ru' ? ru : en, T = o => o ? (root.lang === 'ru' && o.ru) || o.en || '' : '';
 const num = n => Math.round(n).toLocaleString(root.lang === 'ru' ? 'ru-RU' : 'en-US'), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
-const CHIPS = [['', 'All', 'Все'], ['model', 'Ready models', 'Готовые модели'], ['building house castle tower', 'Buildings', 'Здания'], ['interior room kitchen', 'Rooms', 'Комнаты'], ['furniture storage', 'Furniture', 'Мебель'], ['decor picture sign garden', 'Decor', 'Декор'], ['medieval fortress gothic weapons', 'Medieval', 'Средневековье'], ['city street shop office', 'City', 'Город'], ['vehicle sea', 'Vehicles', 'Техника'], ['statue animal toy figure cute', 'Figures', 'Фигуры']];
+const CHIPS = [['', 'All', 'Все'], ['building house castle tower', 'Buildings', 'Здания'], ['interior room kitchen', 'Rooms', 'Комнаты'], ['furniture storage', 'Furniture', 'Мебель'], ['decor picture sign garden', 'Decor', 'Декор'], ['medieval fortress gothic weapons', 'Medieval', 'Средневековье'], ['city street shop office', 'City', 'Город'], ['vehicle sea', 'Vehicles', 'Техника'], ['statue animal toy figure cute', 'Figures', 'Фигуры']];
 const LIMIT = 6e7;   // voxels: more than a page can hold
 
 // ------------------------------------------------------------------ the engine in the background
@@ -10,16 +10,19 @@ class Engine {
   do(what, m = {}) { return new Promise((a, b) => { this.wait.set(++this.n, [a, b]); this.w.postMessage({ n: this.n, do: what, ...m }); }); }
   stop() { this.w.terminate(); for (const p of this.wait.values()) p[1](new Error('stopped')); this.wait.clear(); }
 }
-let engine = null, view = null, index = null, now = null, chip = '';
+let engine = null, view = null, index = null, now = null, part = 'generators', chip = '';
 
 // ------------------------------------------------------------------ list
+// Two parts, as in the mod: models of the players, generators. The address keeps the part: #/models, #/generators.
+const PARTS = { models: ['Models', 'Модели'], generators: ['Generators', 'Генераторы'] };
 function tiles() {
-  const q = $('.search input').value.toLowerCase().trim().split(/\s+/).filter(Boolean), kinds = chip.split(' ');
-  const all = [...index.models.map(m => ({ ...m, model: true })), ...index.generators];
-  const found = all.filter(g => (!chip || (chip === 'model' ? g.model : !g.model && g.tags?.some(t => kinds.includes(t)))) && q.every(w => [g.id, g.name.en, g.name.ru, g.description?.en, g.description?.ru, ...(g.tags || [])].join(' ').toLowerCase().includes(w)));
-  found.sort((a, b) => !!a.model - !!b.model || T(a.name).localeCompare(T(b.name), root.lang));
-  $('.tiles').replaceChildren(...found.map(g => el('a', { className: 'tile', href: '#' + g.id }, el('img', { src: `previews/${g.id}.png`, alt: '', loading: 'lazy', width: 256, height: 256 }), T(g.name), el('small', { textContent: g.model ? L('model, ', 'модель, ') + g.author : '' }))));
-  const none = $('.none'); none.hidden = found.length > 0; none.textContent = L('Nothing found. Try another word.', 'Ничего не нашлось. Попробуйте другое слово.');
+  const q = $('.search input').value.toLowerCase().trim().split(/\s+/).filter(Boolean), kinds = chip.split(' '), found = {};
+  for (const p in PARTS) found[p] = index[p].filter(g => q.every(w => [g.id, g.author, g.name.en, g.name.ru, g.description?.en, g.description?.ru, ...(g.tags || [])].join(' ').toLowerCase().includes(w)));
+  $('.parts').replaceChildren(...Object.entries(PARTS).map(([p, t]) => { const l = el('a', { href: '#/' + p }, L(...t), el('span', { textContent: num(found[p].length) })); if (p === part) l.setAttribute('aria-current', 'page'); return l; }));
+  const show = found[part].filter(g => part === 'models' || !chip || g.tags?.some(t => kinds.includes(t))).sort((a, b) => T(a.name).localeCompare(T(b.name), root.lang));
+  $('.tiles').replaceChildren(...show.map(g => el('a', { className: 'tile', href: '#' + g.id }, el('img', { src: `previews/${g.id}.png`, alt: '', loading: 'lazy', width: 256, height: 256 }), T(g.name), ...(part === 'models' ? [el('small', { textContent: L('By ', 'Автор: ') + g.author })] : []))));
+  const none = $('.none'), other = part === 'models' ? 'generators' : 'models'; none.hidden = show.length > 0;
+  if (!show.length) none.replaceChildren(L('Nothing found here. ', 'Здесь ничего не нашлось. '), ...(chip && part === 'generators' && found[part].length ? [el('a', { href: '#/generators', textContent: L('Search all topics', 'Искать во всех темах'), onclick: e => { e.preventDefault(); chip = ''; words(); tiles(); } })] : found[other].length ? [el('a', { href: '#/' + other, textContent: L('In the other part: ', 'В другом разделе: ') + num(found[other].length) })] : [L('Try another word.', 'Попробуйте другое слово.')]));
 }
 function words() {
   document.title = L('Auto Chisel 2: catalog', 'Auto Chisel 2: каталог');
@@ -27,9 +30,10 @@ function words() {
   const q = $('.search input'); q.placeholder = L('Search the catalog', 'Поиск по каталогу'); q.setAttribute('aria-label', q.placeholder);
   $('.guide').textContent = L('Guide', 'Руководство'); $('.guide').href = 'https://hukk0.github.io/AutoChisel2/?lang=' + root.lang;
   $('#list h1').textContent = L('Catalog', 'Каталог');
-  $('#list .lead').textContent = L('Pick a generator, turn it, change its settings and download the model for the game. Everything is worked out on your computer.', 'Выберите генератор, покрутите, поменяйте параметры и скачайте готовую модель для игры. Всё считается на вашем компьютере.');
+  $('#list .lead').textContent = part === 'models' ? L('Ready models by players. Turn one around and download it for the game.', 'Готовые модели игроков. Покрутите и скачайте для игры.') : L('Pick a generator, turn it, change its settings and download the model for the game. Everything is worked out on your computer.', 'Выберите генератор, покрутите, поменяйте параметры и скачайте готовую модель для игры. Всё считается на вашем компьютере.');
+  $('.chips').hidden = part === 'models';
   $('.chips').replaceChildren(...CHIPS.map(([k, en, ru]) => { const b = el('button', { type: 'button', textContent: L(en, ru), onclick: () => { chip = k; words(); tiles(); } }); b.setAttribute('aria-pressed', chip === k); return b; }));
-  $('.back').textContent = '← ' + L('All models', 'Весь каталог'); $('.cutbtn').textContent = L('Slice', 'Срез'); $('.home').textContent = L('Reset view', 'Сбросить вид'); $('.get').textContent = L('Download .chisel', 'Скачать .chisel');
+  $('.back').textContent = '← ' + L(...PARTS[part]); $('.back').href = '#/' + part; $('.cutbtn').textContent = L('Slice', 'Срез'); $('.home').textContent = L('Reset view', 'Сбросить вид'); $('.get').textContent = L('Download .chisel', 'Скачать .chisel');
   $('canvas').setAttribute('aria-label', L('3D preview. Drag to turn, right button to move, wheel to zoom.', '3D-просмотр. Тяните, чтобы вращать, правой кнопкой двигать, колесом менять масштаб.'));
 }
 
@@ -108,6 +112,7 @@ function cuts() {
 
 async function open(id, query) {
   const g = index.generators.find(x => x.id === id), m = index.models.find(x => x.id === id), it = g || m; if (!it) { location.hash = ''; return; }
+  part = g ? 'generators' : 'models'; words();
   const me = now = { id, it, fresh: true };
   $('#list').hidden = true; $('#one').hidden = false; scrollTo(0, 0); $('#one').classList.toggle('plain', !g);
   $('#one h1').textContent = T(it.name); $('.about').textContent = T(it.description) || (m ? L('By ', 'Автор: ') + it.author : ''); $('.params').replaceChildren(); $('.facts').textContent = ''; $('.get').disabled = true; $('.cutbox').hidden = true; $('.cutbtn').setAttribute('aria-expanded', 'false');
@@ -137,12 +142,12 @@ async function download() {
   } catch (e) { say(L('Could not make the file: ', 'Не удалось сделать файл: ') + e.message); }
   b.disabled = !same(me) ? $('.get').disabled : false;
 }
-function route() { const [id, q] = decodeURI(location.hash.slice(1)).split('?'); if (id) { if (now?.id !== id) open(id, q); } else { now = null; if (running) { engine.stop(); engine = null; running = again = false; } $('#one').hidden = true; $('#list').hidden = false; } }
+function route() { const [id, q] = decodeURI(location.hash.slice(1)).split('?'); if (id && id[0] !== '/') { if (now?.id !== id) open(id, q); } else { now = null; if (running) { engine.stop(); engine = null; running = again = false; } if (id && PARTS[id.slice(1)]) part = id.slice(1); words(); tiles(); $('#one').hidden = true; $('#list').hidden = false; } }
 
 $('.get').onclick = download; $('.home').onclick = () => view.home(view.turn); $('.cutbtn').onclick = e => { const b = $('.cutbox'); b.hidden = !b.hidden; e.currentTarget.setAttribute('aria-expanded', !b.hidden); };
-$('.search input').oninput = () => { if (location.hash) { history.pushState(null, '', location.pathname + location.search); route(); } tiles(); };
+$('.search input').oninput = () => { if (now) { history.pushState(null, '', '#/' + part); route(); } else tiles(); };
 document.querySelectorAll('.lang button').forEach(b => b.onclick = async () => {
   root.lang = b.dataset.l; try { localStorage.setItem('lang', root.lang); } catch { } words(); tiles();
   if (now) { const me = now; $('#one h1').textContent = T(me.it.name); $('.about').textContent = T(me.it.description) || $('.about').textContent; if (me.info) facts(); if (me.params) { await engine.do('setup', { russian: root.lang === 'ru', max: LIMIT }); const d = await engine.do('describe'); if (same(me)) { d.params.forEach((p, i) => { me.params[i].label = p.label; me.params[i].labels = p.labels; me.params[i].placeholder = p.placeholder; }); form(); } } }
 });
-index = await (await fetch('catalog.json')).json(); words(); tiles(); addEventListener('hashchange', route); route();
+index = await (await fetch('catalog.json')).json(); words(); addEventListener('hashchange', route); route(); tiles();
