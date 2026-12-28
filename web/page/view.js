@@ -2,14 +2,14 @@
 const VS = `#version 300 es
 precision highp float; precision highp int;
 layout(location=0) in uvec4 a; layout(location=1) in uvec2 b;
-uniform mat4 m; uniform vec3 origin; uniform sampler2D pal; out vec3 col; out float ao;
+uniform mat4 m; uniform vec3 origin; uniform float size; uniform sampler2D pal; out vec3 col; out float ao;
 const vec3 U[3]=vec3[3](vec3(0,1,0),vec3(1,0,0),vec3(1,0,0)); const vec3 V[3]=vec3[3](vec3(0,0,1),vec3(0,0,1),vec3(0,1,0)); const vec3 NN[3]=vec3[3](vec3(1,0,0),vec3(0,1,0),vec3(0,0,1));
 const float L[6]=float[6](.80,.74,1.,.52,.70,.90); const float S[4]=float[4](.56,.74,.88,1.);
 void main(){ uint side=a.w>>8u; int ax=int(side>>1u); float w=float((a.w&15u)+1u),h=float((a.w>>4u&15u)+1u); uint o=b.x>>8u;
  uvec4 c=uvec4(o&3u,o>>2u&3u,o>>4u&3u,o>>6u&3u); int i=gl_VertexID; if(c.x+c.w<c.y+c.z){} else i=i==0?1:i==1?3:i==2?0:2;
  vec2 k=vec2(float(i&1),float(i>>1)); ao=S[c[i]];
  vec3 p=vec3(a.xyz)+origin+U[ax]*k.x*w+V[ax]*k.y*h; if((side&1u)==0u)p+=NN[ax];
- vec3 t=texelFetch(pal,ivec2(int(b.x&255u),0),0).rgb; col=t*L[side]; gl_Position=m*vec4(p,1.); }`;
+ vec3 t=texelFetch(pal,ivec2(int(b.x&255u),0),0).rgb; col=t*L[side]; gl_Position=m*vec4(p*size,1.); }`;
 const FS = `#version 300 es
 precision highp float; in vec3 col; in float ao; out vec4 f; void main(){ f=vec4(col*ao,1.); }`;
 const GVS = `#version 300 es
@@ -30,7 +30,7 @@ export class View {
     this.input(); new ResizeObserver(() => this.draw()).observe(canvas);
   }
   palette(list) { const g = this.g, d = new Uint8Array(1024); list.forEach((c, i) => { d[i * 4] = c >> 16; d[i * 4 + 1] = c >> 8 & 255; d[i * 4 + 2] = c & 255; d[i * 4 + 3] = 255; }); g.bindTexture(g.TEXTURE_2D, this.tex); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 256, 1, 0, g.RGBA, g.UNSIGNED_BYTE, d); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST); }
-  mesh(m) { const g = this.g; g.bindBuffer(g.ARRAY_BUFFER, this.buf); g.bufferData(g.ARRAY_BUFFER, m.quads, g.STATIC_DRAW); this.count = m.count; this.origin = m.origin || [0, 0, 0]; this.draw(); }
+  mesh(m) { const g = this.g; g.bindBuffer(g.ARRAY_BUFFER, this.buf); g.bufferData(g.ARRAY_BUFFER, m.quads, g.STATIC_DRAW); this.count = m.count; this.origin = m.origin || [0, 0, 0]; this.size = m.size || 1; this.draw(); }
   clear() { this.count = 0; this.draw(); }
   home(turn = 0) { this.yaw = (35 + turn) * Math.PI / 180; this.pitch = .42; this.zoom = 1; this.pan = [0, 0, 0]; this.fit(); this.draw(); }
   /** The model has a new size: the camera steps back or closer only when it changed a lot. */
@@ -58,7 +58,7 @@ export class View {
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); if (!this.count) return;
     const f = this.frame(); g.enable(g.DEPTH_TEST); g.disable(g.BLEND);
-    g.useProgram(this.p); g.uniformMatrix4fv(g.getUniformLocation(this.p, 'm'), false, f.m); g.uniform3fv(g.getUniformLocation(this.p, 'origin'), this.origin); g.bindTexture(g.TEXTURE_2D, this.tex); g.bindVertexArray(this.vao); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, this.count);
+    g.useProgram(this.p); g.uniformMatrix4fv(g.getUniformLocation(this.p, 'm'), false, f.m); g.uniform3fv(g.getUniformLocation(this.p, 'origin'), this.origin); g.uniform1f(g.getUniformLocation(this.p, 'size'), this.size); g.bindTexture(g.TEXTURE_2D, this.tex); g.bindVertexArray(this.vao); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, this.count);
     g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.useProgram(this.gp); g.uniformMatrix4fv(g.getUniformLocation(this.gp, 'm'), false, f.m); const [x0, y0, z0, x1, , z1] = this.box, gx = Math.round((x0 + x1 + 1) / 32) * 16, gz = Math.round((z0 + z1 + 1) / 32) * 16; g.uniform4f(g.getUniformLocation(this.gp, 'g'), gx, y0 - .05, gz, Math.max(48, Math.hypot(x1 - x0, z1 - z0) * .95)); g.bindVertexArray(this.none); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
   }
   // Left drag turns, right drag moves, wheel zooms, middle button resets: as in the game. Two fingers move and zoom.

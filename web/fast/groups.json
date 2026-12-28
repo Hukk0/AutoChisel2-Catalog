@@ -1,0 +1,6 @@
+{
+ "old": ["ancient-temples", "castles", "churches", "city-houses", "city-walls", "desert-town", "eastern-fortresses", "fairy-tale-castles", "japanese-castles", "japanese-inns", "manor-houses", "old-houses", "roman-buildings", "town-halls", "witch-houses"],
+ "new": ["courts-and-banks", "factories", "farm", "greenhouses", "harbour", "high-rises", "house-with-rooms", "malls-and-museums", "modern-houses", "palaces", "public-buildings", "windmills"],
+ "inside": ["appliances", "bathroom", "cabinets", "cafe-rooms", "carpets", "cellar", "chairs", "clocks", "curtains", "fireplaces", "folding-screens", "food", "gym", "home-furniture", "home-rooms", "kitchens", "market-stalls", "neon-signs", "paintings", "patterned-floors", "public-rooms", "shelves-and-lamps", "shop-equipment", "shop-rooms", "stained-glass", "tableware", "wall-panels", "workshops"],
+ "things": []
+}

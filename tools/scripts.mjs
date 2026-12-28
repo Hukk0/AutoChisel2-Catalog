@@ -25,7 +25,7 @@ if (jobs.length) {
   // Nothing else is there for a generator: no files, no network, no page.
   const refs = [path.join(root, 'web/ready/AutoChisel.dll'), ...['System.Runtime', 'System.Collections', 'System.Linq', 'System.Console', 'System.Memory', 'System.Threading', 'System.Threading.Tasks.Parallel'].map(n => path.join(ref, n + '.dll'))].map(r => '-r:' + r);
   const one = ([id, src, dll]) => new Promise(done => {
-    const p = spawn('dotnet', [path.join(sdks[sdk], sdk, 'Roslyn/bincore/csc.dll'), '-nologo', '-noconfig', '-target:library', '-optimize+', '-unsafe', '-debug-', '-deterministic+', '-langversion:latest', '-nullable:disable', '-warn:0', '-out:' + dll, ...refs, src]);
+    const p = spawn('dotnet', [path.join(sdks[sdk], sdk, 'Roslyn/bincore/csc.dll'), '-nologo', '-noconfig', '-target:library', '-optimize+', '-unsafe', '-debug-', '-deterministic+', '-langversion:latest', '-define:AUTOCHISEL_WEB', '-nullable:disable', '-warn:0', '-out:' + dll, ...refs, src]);
     let text = '';
     p.stdout.on('data', d => text += d);
     p.on('close', code => {

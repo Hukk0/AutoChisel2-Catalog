@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- The engine with its generators compiled ahead, one build for each group (tools/fast.mjs). .NET is cut down to what
+       these generators use, so a generator that is not in the group does not work here: it runs on the plain engine. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><RuntimeIdentifier>browser-wasm</RuntimeIdentifier><OutputType>Exe</OutputType>
+    <AssemblyName>Engine</AssemblyName><LangVersion>latest</LangVersion><AllowUnsafeBlocks>true</AllowUnsafeBlocks><ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable>
+    <DebugType>none</DebugType><InvariantGlobalization>true</InvariantGlobalization>
+    <WasmBuildNative>true</WasmBuildNative><RunAOTCompilation>true</RunAOTCompilation><WasmStripILAfterAOT>false</WasmStripILAfterAOT>
+    <EmccMaximumHeapSize>4294967296</EmccMaximumHeapSize>
+    <PublishTrimmed>true</PublishTrimmed><TrimMode>partial</TrimMode><SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <CompressionEnabled>false</CompressionEnabled><WasmFingerprintAssets>false</WasmFingerprintAssets><OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
+    <WasmEnableWebcil>true</WasmEnableWebcil><EventSourceSupport>false</EventSourceSupport><UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="**" /><Compile Include="$(Program)" />
+    <Generator Include="$(Generators)/*.dll" />
+    <Reference Include="$(Core)" /><Reference Include="@(Generator)" />
+    <TrimmerRootAssembly Include="AutoChisel" /><TrimmerRootAssembly Include="@(Generator->'%(Filename)')" />
+  </ItemGroup>
+</Project>

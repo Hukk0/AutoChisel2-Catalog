@@ -4,6 +4,9 @@ using AutomaticChiselling;
 using static System.Math;
 
 public class ChristmasTreeGenerator : IShapeGenerator
+#if AUTOCHISEL_WEB
+    , IBranchGenerator
+#endif
 {
     public string Name => "Christmas Tree";
     public string DisplayName => Lang.L(Name, "Новогодняя ёлка");
@@ -91,7 +94,14 @@ public class ChristmasTreeGenerator : IShapeGenerator
     const byte Wood = 1, Bark = 2, Dark = 3, Green = 4, Tip = 5, Snow = 6,
                Metal = 7, Light = 8, Red = 9, Accent = 10, Third = 11, Fourth = 12, Wire = 13;
 
+#if AUTOCHISEL_WEB
+    public IBranchBuild Prepare(Dictionary<string, object> values) => new Tree(values);
+#endif
+
     sealed class Tree
+#if AUTOCHISEL_WEB
+        : IBranchBuild
+#endif
     {
         readonly Dictionary<string, object> p;
         readonly Random growth, decor;
@@ -204,18 +214,60 @@ public class ChristmasTreeGenerator : IShapeGenerator
             span.Fill(color);
         }
 
+        // Overlapping ellipsoids of a stroke have the same colour. Accumulate
+        // their union per row and write each continuous interval just once.
+        int[] pending;
+        readonly List<int> touched = new List<int>();
+        bool batching;
+
+        // Inside the grid each horizontal slice has one common Z centre.
+        // Only disjoint intervals need the original coordinates for painting.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        void MergeSpan(int i, int lo, int hi, byte color)
+        {
+            int last = pending[i];
+            if (last == 0) touched.Add(i);
+            else
+            {
+                int a = last & 65535, b = last >> 16;
+                if (a > hi || b < lo) Paint(i % side - center, i / side, a-center, b-center-1, color);
+                else { lo = Min(lo,a); hi = Max(hi,b); }
+            }
+            pending[i] = lo | hi << 16;
+        }
+
         void Oval(V pos, double r, double ry, byte color)
         {
             int x = R(pos.X), y = R(pos.Y), z = R(pos.Z);
             int n = (int)r, m = (int)ry;
-            for (int j = -m; j <= m; j++)
+            bool interior = batching && Abs(x) + n <= center && Abs(z) + n <= center;
+            double denom = Max(.01, ry * ry);
+            for (int j = Max(-m,-y); j <= Min(m,h-1-y); j++)
             {
-                double rr = r * r * (1 - j * j / Max(.01, ry * ry));
-                int width = Min(n, (int)Sqrt(rr + .001));
-                for (int i = -width; i <= width; i++)
+                double rr = r * r * (1 - j * j / denom) + .001;
+                int width = Min(n, (int)Sqrt(rr));
+                if (interior)
                 {
-                    int dz = Min(n, (int)Sqrt(rr + .001 - i*i));
-                    Paint(x+i, y+j, z-dz, z+dz, color);
+                    int row = (y+j)*side + x + center, mid = z + center;
+                    MergeSpan(row, mid-width, mid+width+1, color);
+                    for (int i = 1; i <= width; i++)
+                    {
+                        int dz = Min(n, (int)Sqrt(rr-i*i));
+                        int lo = mid-dz, hi = mid+dz+1;
+                        MergeSpan(row+i, lo, hi, color);
+                        MergeSpan(row-i, lo, hi, color);
+                    }
+                }
+                else
+                {
+                    // A direct write has the same colour as any buffered part of this stroke.
+                    Paint(x, y+j, z-width, z+width, color);
+                    for (int i = 1; i <= width; i++)
+                    {
+                        int dz = Min(n, (int)Sqrt(rr-i*i));
+                        Paint(x+i, y+j, z-dz, z+dz, color);
+                        Paint(x-i, y+j, z-dz, z+dz, color);
+                    }
                 }
             }
         }
@@ -223,9 +275,20 @@ public class ChristmasTreeGenerator : IShapeGenerator
         // Walk one axis at a time, even for a thread just one voxel thick.
         void Stroke(V a, V b, byte color, double r = 0, double end = 0, double flatten = 1)
         {
+#if AUTOCHISEL_WEB
+            if (plan != null)
+            {
+                plan.Add(a.X); plan.Add(a.Y); plan.Add(a.Z);
+                plan.Add(b.X); plan.Add(b.Y); plan.Add(b.Z);
+                plan.Add(color); plan.Add(r); plan.Add(end); plan.Add(flatten);
+                return;
+            }
+#endif
             V d = b - a;
             int steps = 1 + (int)Ceiling(d.Length * 1.4);
             int x = R(a.X), y = R(a.Y), z = R(a.Z);
+            batching = steps >= 6 && r >= 3 && side < 32768 && !checkDuringGrowth;
+            if (batching) pending ??= new int[rows.Length];
             Oval(a, r, r * flatten, color);
             for (int i = 1; i <= steps; i++)
             {
@@ -238,6 +301,17 @@ public class ChristmasTreeGenerator : IShapeGenerator
                 z = zz;
                 double size = r + (end - r) * t;
                 Oval(q, size, size * flatten, color);
+            }
+            if (batching)
+            {
+                batching = false;
+                foreach (int index in touched)
+                {
+                    int v = pending[index];
+                    Paint(index % side - center, index / side, (v & 65535)-center, (v >> 16)-center-1, color);
+                    pending[index] = 0;
+                }
+                touched.Clear();
             }
         }
 
@@ -383,6 +457,13 @@ public class ChristmasTreeGenerator : IShapeGenerator
         {
             int bins = Max(24, R(radius * 3));
             var rim = new Hook[bins];
+            // X and Z determine the angle for every layer of the tree.
+            var bin = new int[side * side];
+            double minRadius = Max(2, radius * .075);
+            for (int x = -center; x <= center; x++)
+            for (int z = -center; z <= center; z++)
+                bin[(x+center)*side + z+center] = Sqrt(x*x + z*z) < minRadius
+                    ? -1 : R((Atan2(z, x) / Tau + .5) * bins) % bins;
             for (int y = Max(1, start - R(4 * unit)); y < crown; y++)
             {
                 Array.Clear(rim);
@@ -394,11 +475,10 @@ public class ChristmasTreeGenerator : IShapeGenerator
                     {
                         byte c = row[z+center];
                         if (c < Dark || c > Snow) continue;
+                        int k = bin[(x+center)*side + z+center];
+                        if (k < 0) continue;
                         double r = Sqrt(x*x + z*z);
-                        if (r < Max(2, radius * .075)) continue;
-                        double a = Atan2(z, x);
-                        int k = R((a / Tau + .5) * bins) % bins;
-                        if (r > rim[k].Radius) rim[k] = new Hook(new V(x,y,z), r, a);
+                        if (r > rim[k].Radius) rim[k] = new Hook(new V(x,y,z), r, Atan2(z, x));
                     }
                 }
                 foreach (Hook hook in rim) if (hook.Radius > 0) hooks.Add(hook);
@@ -727,11 +807,63 @@ public class ChristmasTreeGenerator : IShapeGenerator
             });
         }
 
+#if AUTOCHISEL_WEB
+        List<double> plan;
+
+        // Decide branch order and hooks once, using the game's seeded RNG.
+        // Workers rasterize disjoint height bands in that same stroke order.
+        public double[] Plan()
+        {
+            if (h < 384) return Array.Empty<double>();
+            Palette();
+            Foot();
+            plan = new List<double> { side, h };
+            Grow();
+            double[] result = plan.ToArray();
+            plan = null;
+            return result;
+        }
+
+        // Each nonempty row has a little-endian index, start and length.
+        // Zeroes inside the interval leave any pre-existing trunk intact.
+        public void Apply(byte[] band)
+        {
+            for (int pos = 0; pos < band.Length;)
+            {
+                int index = BitConverter.ToInt32(band, pos);
+                int start = BitConverter.ToUInt16(band, pos + 4);
+                int size = BitConverter.ToUInt16(band, pos + 6);
+                pos += 8;
+                var src = band.AsSpan(pos, size);
+                pos += size;
+                bool existing = rows[index] != null;
+                var dst = (rows[index] ??= new byte[side]).AsSpan(start, size);
+                if (!existing && !checkDuringGrowth) { src.CopyTo(dst); continue; }
+                int added = 0;
+                for (int i = 0; i < size; i++)
+                    if (src[i] != 0)
+                    {
+                        if (dst[i] == 0) added++;
+                        dst[i] = src[i];
+                    }
+                if (checkDuringGrowth)
+                {
+                    minimumCount += (long)added * alignment * alignment * Min(alignment, height-edge[index / side]);
+                    if (minimumCount > budget) GeneratorTools.CheckVoxelBudget(minimumCount, budget);
+                }
+            }
+        }
+#endif
         public GeneratedShape Build()
         {
             Palette();
             Foot();
             Grow();
+            return Finish();
+        }
+
+        public GeneratedShape Finish()
+        {
             Snowfall();
             if (decorated)
             {
@@ -743,6 +875,10 @@ public class ChristmasTreeGenerator : IShapeGenerator
                 }
                 Top();
             }
+#if AUTOCHISEL_WEB
+            if (alignment >= 16 && edge[h] == height)
+                return BlockGrid.Build(shape, rows, side, edge, budget);
+#endif
             EmitRows();
             return shape;
         }
