@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The mod's own generator core, taken from its sources, without the game. The name is the mod's: generators refer to it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><AssemblyName>AutoChisel</AssemblyName><RootNamespace>AutomaticChiselling</RootNamespace>
+    <LangVersion>latest</LangVersion><AllowUnsafeBlocks>true</AllowUnsafeBlocks><Optimize>true</Optimize><DebugType>none</DebugType>
+    <ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable><GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS1591;CS8632;CA1416</NoWarn>
+    <Mod>..\..\..\AutoChisel\AutomaticChiselling\</Mod>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Mod)IShapeGenerator.cs;$(Mod)ShapeParameter.cs;$(Mod)ParameterType.cs;$(Mod)ParamExtensions.cs;$(Mod)GeneratorAction.cs;$(Mod)GeneratedShape.cs;$(Mod)GeneratorTools.cs" />
+    <Compile Include="$(Mod)SourceVoxels.cs;$(Mod)ModelPage.cs;$(Mod)RunBlockMap.cs;$(Mod)BlockLookup.cs;$(Mod)VoxelBlockData.cs;$(Mod)CellCutter.cs;$(Mod)CellFlood.cs;$(Mod)RowCells.cs;$(Mod)ParallelGrid.cs;$(Mod)ScratchBuffers.cs" />
+    <Compile Include="$(Mod)ModelMemoryWatch.cs;$(Mod)MemoryBudget.cs;$(Mod)CommitProbe.cs;$(Mod)Lang.cs;$(Mod)CompactModelFile.cs;$(Mod)MaterialMapping.cs;$(Mod)MaterialRules.cs" />
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo"><_Parameter1>Engine</_Parameter1></AssemblyAttribute>
+  </ItemGroup>
+</Project>

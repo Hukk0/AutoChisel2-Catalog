@@ -1,0 +1,148 @@
+import { View } from './view.js';
+const $ = s => document.querySelector(s), root = document.documentElement, L = (en, ru) => root.lang === 'ru' ? ru : en, T = o => o ? (root.lang === 'ru' && o.ru) || o.en || '' : '';
+const num = n => Math.round(n).toLocaleString(root.lang === 'ru' ? 'ru-RU' : 'en-US'), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const CHIPS = [['', 'All', 'Все'], ['model', 'Ready models', 'Готовые модели'], ['building house castle tower', 'Buildings', 'Здания'], ['interior room kitchen', 'Rooms', 'Комнаты'], ['furniture storage', 'Furniture', 'Мебель'], ['decor picture sign garden', 'Decor', 'Декор'], ['medieval fortress gothic weapons', 'Medieval', 'Средневековье'], ['city street shop office', 'City', 'Город'], ['vehicle sea', 'Vehicles', 'Техника'], ['statue animal toy figure cute', 'Figures', 'Фигуры']];
+const LIMIT = 6e7;   // voxels: more than a page can hold
+
+// ------------------------------------------------------------------ the engine in the background
+class Engine {
+  constructor() { this.n = 0; this.wait = new Map(); this.w = new Worker('engine.js', { type: 'module' }); this.w.onmessage = e => { const p = this.wait.get(e.data.n); this.wait.delete(e.data.n); if (p) e.data.error ? p[1](new Error(e.data.error)) : p[0](e.data.ok); }; this.w.onerror = e => { for (const p of this.wait.values()) p[1](new Error(e.message || 'worker')); this.wait.clear(); }; }
+  do(what, m = {}) { return new Promise((a, b) => { this.wait.set(++this.n, [a, b]); this.w.postMessage({ n: this.n, do: what, ...m }); }); }
+  stop() { this.w.terminate(); for (const p of this.wait.values()) p[1](new Error('stopped')); this.wait.clear(); }
+}
+let engine = null, view = null, index = null, now = null, chip = '';
+
+// ------------------------------------------------------------------ list
+function tiles() {
+  const q = $('.search input').value.toLowerCase().trim().split(/\s+/).filter(Boolean), kinds = chip.split(' ');
+  const all = [...index.models.map(m => ({ ...m, model: true })), ...index.generators];
+  const found = all.filter(g => (!chip || (chip === 'model' ? g.model : !g.model && g.tags?.some(t => kinds.includes(t)))) && q.every(w => [g.id, g.name.en, g.name.ru, g.description?.en, g.description?.ru, ...(g.tags || [])].join(' ').toLowerCase().includes(w)));
+  found.sort((a, b) => !!a.model - !!b.model || T(a.name).localeCompare(T(b.name), root.lang));
+  $('.tiles').replaceChildren(...found.map(g => el('a', { className: 'tile', href: '#' + g.id }, el('img', { src: `previews/${g.id}.png`, alt: '', loading: 'lazy', width: 256, height: 256 }), T(g.name), el('small', { textContent: g.model ? L('model, ', 'модель, ') + g.author : '' }))));
+  const none = $('.none'); none.hidden = found.length > 0; none.textContent = L('Nothing found. Try another word.', 'Ничего не нашлось. Попробуйте другое слово.');
+}
+function words() {
+  document.title = L('Auto Chisel 2: catalog', 'Auto Chisel 2: каталог');
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === root.lang));
+  const q = $('.search input'); q.placeholder = L('Search the catalog', 'Поиск по каталогу'); q.setAttribute('aria-label', q.placeholder);
+  $('.guide').textContent = L('Guide', 'Руководство'); $('.guide').href = 'https://hukk0.github.io/AutoChisel2/?lang=' + root.lang;
+  $('#list h1').textContent = L('Catalog', 'Каталог');
+  $('#list .lead').textContent = L('Pick a generator, turn it, change its settings and download the model for the game. Everything is worked out on your computer.', 'Выберите генератор, покрутите, поменяйте параметры и скачайте готовую модель для игры. Всё считается на вашем компьютере.');
+  $('.chips').replaceChildren(...CHIPS.map(([k, en, ru]) => { const b = el('button', { type: 'button', textContent: L(en, ru), onclick: () => { chip = k; words(); tiles(); } }); b.setAttribute('aria-pressed', chip === k); return b; }));
+  $('.back').textContent = '← ' + L('All models', 'Весь каталог'); $('.cutbtn').textContent = L('Slice', 'Срез'); $('.home').textContent = L('Reset view', 'Сбросить вид'); $('.get').textContent = L('Download .chisel', 'Скачать .chisel');
+  $('canvas').setAttribute('aria-label', L('3D preview. Drag to turn, right button to move, wheel to zoom.', '3D-просмотр. Тяните, чтобы вращать, правой кнопкой двигать, колесом менять масштаб.'));
+}
+
+// ------------------------------------------------------------------ one model
+function say(text, busy = false, button = null) { const m = $('.msg'); m.hidden = !text; m.classList.toggle('busy', busy); m.replaceChildren(el('span', { textContent: text || '' }), ...(button ? [button] : [])); }
+const same = o => now === o;
+
+function address() {
+  const parts = now.params ? now.params.filter(p => now.values[p.id] !== p.value).map(p => encodeURIComponent(p.id) + '=' + encodeURIComponent(now.values[p.id])) : [];
+  history.replaceState(null, '', '#' + now.id + (parts.length ? '?' + parts.join('&') : ''));
+}
+
+function row(p) {
+  const v = now.values[p.id], set = x => { now.values[p.id] = x; wrap.classList.toggle('changed', x !== p.value); now.reset.disabled = false; address(); run(); };
+  let wrap;
+  if (p.type === 'Checkbox') { wrap = el('label', { className: 'check' }, el('input', { type: 'checkbox', checked: v, onchange: e => set(e.target.checked) }), el('span', { textContent: p.label })); }
+  else {
+    const head = el('span', { className: 't' }, el('span', { textContent: p.label }));
+    wrap = el('label', {}, head);
+    if (p.type === 'Slider') {
+      const n = el('input', { type: 'number', min: p.min, max: p.max, value: v }), r = el('input', { type: 'range', min: p.min, max: p.max, value: v });
+      const put = x => { x = Math.max(p.min, Math.min(p.max, Math.round(+x || 0))); r.value = x; if (document.activeElement !== n) n.value = x; if (x !== now.values[p.id]) set(x); };
+      n.setAttribute('aria-label', p.label); r.oninput = () => { n.value = r.value; put(r.value); }; n.oninput = () => n.value !== '' && +n.value >= p.min && put(n.value); n.onblur = () => n.value = now.values[p.id];
+      head.append(n); wrap.append(r);
+    } else if (p.type === 'Dropdown') { const s = el('select', { onchange: () => set(s.value) }, ...p.values.map((x, i) => el('option', { value: x, textContent: p.labels[i] ?? x, selected: x === v }))); wrap.append(s); }
+    else wrap.append(el('input', { type: 'text', value: v, maxLength: p.maxLength || 256, placeholder: p.placeholder || '', oninput: e => set(e.target.value) }));
+  }
+  wrap.classList.toggle('changed', v !== p.value);
+  return wrap;
+}
+function form() {
+  const f = $('.params'); f.onsubmit = e => e.preventDefault();
+  now.reset = el('button', { type: 'button', className: 'btn', textContent: L('Reset settings', 'Сбросить параметры'), disabled: !now.params.some(p => now.values[p.id] !== p.value), onclick: () => { for (const p of now.params) now.values[p.id] = p.value; form(); address(); run(); } });
+  f.replaceChildren(...now.params.map(row), now.reset);
+}
+
+let timer = 0, running = false, again = false;
+function run() { clearTimeout(timer); timer = setTimeout(go, 140); }
+async function go() {
+  if (running) { again = true; return; }
+  running = true; const me = now, from = performance.now(); let slow = setTimeout(() => { if (!same(me)) return; say(L('Working it out…', 'Считаю…'), true, el('button', { type: 'button', className: 'btn', textContent: L('Stop', 'Остановить'), onclick: stop })); slow = setInterval(() => { const s = Math.round((performance.now() - from) / 1000), t = $('.msg.busy span'); if (t && s > 2 && same(me)) t.textContent = L('Working it out… ', 'Считаю… ') + s + L(' s', ' с'); }, 1000); }, 350);
+  try {
+    if (me.params) await engine.do('set', { values: me.values });
+    const info = me.params ? await engine.do('run') : me.info;
+    if (!same(me)) return;
+    if (info.error) { $('.get').disabled = true; if (info.limit) tooBig(info.error); else say(info.error); return; }
+    if (info.empty) { view.clear(); $('.get').disabled = true; say(L('Nothing is left of the model with these settings.', 'С такими параметрами от модели ничего не остаётся.')); return; }
+    const whole = !me.info || me.fresh; const old = me.cut && me.info && !whole ? me.cut.map((v, i) => { const b = me.info.box, a = i % 3; return (v - b[a]) / Math.max(1, b[a + 3] - b[a]); }) : null; me.info = info; me.fresh = false; me.cut = [...info.box]; if (old) old.forEach((f, i) => { const b = info.box, a = i % 3; me.cut[i] = Math.round(b[a] + f * (b[a + 3] - b[a])); });
+    const m = await engine.do('mesh', { cut: me.cut.some((v, i) => v !== info.box[i]) ? me.cut : null }); if (!same(me)) return;
+    view.box = info.box; view.palette(info.palette); if (whole) view.home(view.turn); else view.resized(); view.mesh(m); $('.ghost').hidden = true; $('.get').disabled = false; say('');
+    facts(); cuts();
+  } catch (e) { if (same(me) && e.message !== 'stopped') { say(/memory|unreachable|out of bounds/i.test(e.message) ? L('The browser ran out of memory. Make the model smaller.', 'Браузеру не хватило памяти. Сделайте модель меньше.') : L('Something went wrong: ', 'Не получилось: ') + e.message); await restart(me); } }
+  finally { clearTimeout(slow); clearInterval(slow); running = false; if (again) { again = false; go(); } }
+}
+function tooBig(text) {
+  const need = (text.match(/[\d\s\u00a0\u202f.,]{5,}/) || [''])[0].replace(/\D/g, '');
+  say(L(`Too large for a page: ${num(need)} voxels, ${num(LIMIT)} is the most. Choose a smaller scale here or make it in the game.`, `Слишком большая для страницы: ${num(need)} вокселей, а можно до ${num(LIMIT)}. Выберите масштаб поменьше или сделайте её в игре.`));
+}
+async function restart(me) { engine.stop(); engine = new Engine(); await engine.do('setup', { russian: root.lang === 'ru', max: LIMIT }); if (same(me) && me.params) await engine.do('load', { url: me.url }); }
+async function stop() { const me = now; again = false; await restart(me); say(L('Stopped. Change a setting to try again.', 'Остановлено. Измените параметр, чтобы посчитать снова.')); }
+function facts() { const b = now.info.box, s = [b[3] - b[0] + 1, b[4] - b[1] + 1, b[5] - b[2] + 1]; $('.facts').textContent = s.map(x => num(Math.ceil(x / 16))).join(' × ') + L(' blocks', ' блоков') + ' · ' + num(now.info.voxels) + L(' voxels', ' вокселей'); }
+
+// Slice: only the picture changes, the model stays whole.
+let cutWait = false, cutAgain = false;
+async function cut() { if (cutWait) { cutAgain = true; return; } cutWait = true; const me = now; try { const b = me.info.box, c = me.cut || b, m = await engine.do('mesh', { cut: c.some((v, i) => v !== b[i]) ? c : null }); if (same(me)) view.mesh(m); } catch { } cutWait = false; if (cutAgain) { cutAgain = false; cut(); } }
+function cuts() {
+  const b = now.info.box, c = now.cut;
+  $('.cutbox').replaceChildren(...['X', 'Y', 'Z'].map((n, a) => {
+    const lo = el('input', { type: 'range', min: b[a], max: b[a + 3], value: c[a] }), hi = el('input', { type: 'range', min: b[a], max: b[a + 3], value: c[a + 3] }), box = el('div', {}, lo, hi);
+    const show = () => { const w = Math.max(1, b[a + 3] - b[a]); box.style.setProperty('--a', (now.cut[a] - b[a]) / w * 100 + '%'); box.style.setProperty('--b', (now.cut[a + 3] - b[a]) / w * 100 + '%'); };
+    lo.setAttribute('aria-label', n + ' ' + L('from', 'от')); hi.setAttribute('aria-label', n + ' ' + L('to', 'до'));
+    lo.oninput = () => { lo.value = Math.min(+lo.value, +hi.value); now.cut[a] = +lo.value; show(); cut(); }; hi.oninput = () => { hi.value = Math.max(+lo.value, +hi.value); now.cut[a + 3] = +hi.value; show(); cut(); }; show();
+    return el('div', { className: 'two' }, n, box);
+  }));
+}
+
+async function open(id, query) {
+  const g = index.generators.find(x => x.id === id), m = index.models.find(x => x.id === id), it = g || m; if (!it) { location.hash = ''; return; }
+  const me = now = { id, it, fresh: true };
+  $('#list').hidden = true; $('#one').hidden = false; scrollTo(0, 0); $('#one').classList.toggle('plain', !g);
+  $('#one h1').textContent = T(it.name); $('.about').textContent = T(it.description) || (m ? L('By ', 'Автор: ') + it.author : ''); $('.params').replaceChildren(); $('.facts').textContent = ''; $('.get').disabled = true; $('.cutbox').hidden = true; $('.cutbtn').setAttribute('aria-expanded', 'false');
+  try { view ||= new View($('canvas')); } catch { say(L('This browser cannot show 3D (WebGL 2 is needed).', 'Этот браузер не умеет показывать 3D (нужен WebGL 2).')); return; }
+  view.clear(); view.turn = it.turn ?? (g ? 180 : 0); const ghost = $('.ghost'); ghost.src = `previews/${id}.png`; ghost.hidden = false; say(L('Loading…', 'Загружаю…'), true);
+  try {
+    if (running) { engine.stop(); engine = null; running = false; }
+    if (!engine) engine = new Engine();
+    await engine.do('setup', { russian: root.lang === 'ru', max: LIMIT });
+    if (g) {
+      me.url = `g/${id}.bin?${g.build}`; const d = await engine.do('load', { url: me.url }); if (!same(me)) return;
+      me.params = d.params; me.values = Object.fromEntries(d.params.map(p => [p.id, p.value]));
+      for (const [k, v] of new URLSearchParams(query)) { const p = d.params.find(x => x.id === k); if (!p) continue; if (p.type === 'Checkbox') me.values[k] = v === 'true'; else if (p.type === 'Slider') me.values[k] = Math.max(p.min, Math.min(p.max, parseInt(v) || 0)); else if (p.type !== 'Dropdown' || p.values.includes(v)) me.values[k] = v; }
+      form();
+    } else { await engine.do('model', { url: `m/${id}.bin` }); if (!same(me)) return; me.info = m; me.fresh = true; }
+    await go();
+  } catch (e) { if (same(me) && e.message !== 'stopped') say(L('Could not load: ', 'Не удалось загрузить: ') + e.message); }
+}
+async function download() {
+  const me = now, b = $('.get'); b.disabled = true;
+  try {
+    const name = me.params ? [me.id, me.values.kind].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '_') : me.id;
+    const data = me.params ? await engine.do('chisel') : await (await fetch(`models/${me.id}.chisel`)).arrayBuffer();
+    const a = el('a', { href: URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' })), download: name + '.chisel' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    let seen; try { seen = localStorage.getItem('how'); localStorage.setItem('how', '1'); } catch { }
+    if (!seen) { $('.how h2').textContent = L('The model is downloaded', 'Модель скачана'); $('.how p').textContent = L('In the game press Shift + Z, then the folder button next to the gear on the Models tab, and put the file into the folder that opens. The model appears in the list.', 'В игре нажмите Shift + Z, на вкладке «Модели» нажмите кнопку с папкой рядом с шестерёнкой и положите файл в открывшуюся папку. Модель появится в списке.'); $('.how button').textContent = L('Got it', 'Понятно'); $('.how').showModal(); }
+  } catch (e) { say(L('Could not make the file: ', 'Не удалось сделать файл: ') + e.message); }
+  b.disabled = !same(me) ? $('.get').disabled : false;
+}
+function route() { const [id, q] = decodeURI(location.hash.slice(1)).split('?'); if (id) { if (now?.id !== id) open(id, q); } else { now = null; if (running) { engine.stop(); engine = null; running = again = false; } $('#one').hidden = true; $('#list').hidden = false; } }
+
+$('.get').onclick = download; $('.home').onclick = () => view.home(view.turn); $('.cutbtn').onclick = e => { const b = $('.cutbox'); b.hidden = !b.hidden; e.currentTarget.setAttribute('aria-expanded', !b.hidden); };
+$('.search input').oninput = () => { if (location.hash) { history.pushState(null, '', location.pathname + location.search); route(); } tiles(); };
+document.querySelectorAll('.lang button').forEach(b => b.onclick = async () => {
+  root.lang = b.dataset.l; try { localStorage.setItem('lang', root.lang); } catch { } words(); tiles();
+  if (now) { const me = now; $('#one h1').textContent = T(me.it.name); $('.about').textContent = T(me.it.description) || $('.about').textContent; if (me.info) facts(); if (me.params) { await engine.do('setup', { russian: root.lang === 'ru', max: LIMIT }); const d = await engine.do('describe'); if (same(me)) { d.params.forEach((p, i) => { me.params[i].label = p.label; me.params[i].labels = p.labels; me.params[i].placeholder = p.placeholder; }); form(); } } }
+});
+index = await (await fetch('catalog.json')).json(); words(); tiles(); addEventListener('hashchange', route); route();

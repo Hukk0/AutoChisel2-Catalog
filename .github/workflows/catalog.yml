@@ -126,6 +126,11 @@ jobs:
           ref: main
           persist-credentials: false
       - run: node tools/build.mjs --skip-bad
+      # The page for browsers. The game does not need it: when it can't be made, the catalog is published without it.
+      - continue-on-error: true
+        run: node tools/scripts.mjs
+      - continue-on-error: true
+        run: node tools/page.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

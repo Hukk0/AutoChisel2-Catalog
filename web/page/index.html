@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(()=>{let l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('lang')}catch{}l=l||(/^(ru|uk|be|kk)/.test(navigator.language)?'ru':'en');document.documentElement.lang=l==='ru'?'ru':'en'})()</script>
+<title>Auto Chisel 2: catalog</title><meta name="description" content="Generators and models for the Vintage Story mod Auto Chisel 2: turn them, change their settings and download the model, right in the browser.">
+<link rel="icon" href="logo.png"><meta property="og:image" content="https://hukk0.github.io/AutoChisel2/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="brand" href="#"><img src="logo.png" width="40" height="40" alt=""><span>Auto Chisel 2</span></a>
+<div class="search" role="search"><input type="search" autocomplete="off"></div>
+<div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div>
+<a class="btn guide" href="https://hukk0.github.io/AutoChisel2/"></a></header>
+<main id="list"><h1></h1><p class="lead"></p><div class="chips" role="group"></div><div class="tiles"></div><p class="none" hidden></p></main>
+<main id="one" hidden>
+<aside><a class="back" href="#"></a><h1></h1><p class="about"></p><form class="params" autocomplete="off"></form></aside>
+<section class="stage"><canvas tabindex="0"></canvas><img class="ghost" alt=""><div class="msg" role="status" hidden></div>
+<div class="cutbox" hidden></div>
+<div class="bar"><button type="button" class="btn cutbtn" aria-expanded="false"></button><button type="button" class="btn home"></button><span class="facts"></span><button type="button" class="btn main get" disabled></button></div></section>
+</main>
+<dialog class="how"><h2></h2><p></p><form method="dialog"><button class="btn main"></button></form></dialog>
+<script type="module" src="app.js"></script></body></html>

@@ -3,3 +3,7 @@ node_modules/
 .wrangler/
 *.local
 .dev.vars
+site.page/
+engine.out/
+web/*/bin/
+web/*/obj/

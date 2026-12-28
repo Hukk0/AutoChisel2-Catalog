@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><RuntimeIdentifier>browser-wasm</RuntimeIdentifier><OutputType>Exe</OutputType>
+    <AssemblyName>Engine</AssemblyName><LangVersion>latest</LangVersion><AllowUnsafeBlocks>true</AllowUnsafeBlocks><ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable>
+    <DebugType>none</DebugType><WasmBuildNative>false</WasmBuildNative><InvariantGlobalization>true</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed><TrimMode>partial</TrimMode><SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <CompressionEnabled>false</CompressionEnabled><WasmFingerprintAssets>false</WasmFingerprintAssets><OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
+    <WasmEnableWebcil>true</WasmEnableWebcil><EventSourceSupport>false</EventSourceSupport><UseSystemResourceKeys>true</UseSystemResourceKeys>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\core\Core.csproj" />
+    <!-- Generators are loaded later and may call anything of these. -->
+    <TrimmerRootAssembly Include="AutoChisel" /><TrimmerRootAssembly Include="System.Threading.Tasks.Parallel" /><TrimmerRootAssembly Include="System.Runtime" /><TrimmerRootAssembly Include="System.Collections" /><TrimmerRootAssembly Include="System.Linq" /><TrimmerRootAssembly Include="System.Private.CoreLib" />
+  </ItemGroup>
+</Project>
