@@ -164,4 +164,4 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = async () => {
   root.lang = b.dataset.l; try { localStorage.setItem('lang', root.lang); } catch { } words(); tiles();
   if (now) { const me = now; $('#one h1').textContent = T(me.it.name); $('.about').textContent = T(me.it.description) || $('.about').textContent; itemTags(); if (me.info) facts(); if (me.params) { await engine.do('setup', { russian: root.lang === 'ru', max: LIMIT }); const d = await engine.do('describe'); if (same(me)) { d.params.forEach((p, i) => { me.params[i].label = p.label; me.params[i].labels = p.labels; me.params[i].placeholder = p.placeholder; }); form(); } } }
 });
-index = await (await fetch('catalog.json')).json(); words(); addEventListener('hashchange', route); route(); tiles();
+index = await (await fetch('catalog.json', { cache: 'no-cache' })).json(); words(); addEventListener('hashchange', route); route(); tiles();
