@@ -27,7 +27,7 @@ function tiles() {
   $('.parts').replaceChildren(...Object.entries(PARTS).map(([p, t]) => { const l = el('a', { href: place(p) }, L(...t), el('span', { textContent: num(found[p].length) })); if (p === part) l.setAttribute('aria-current', 'page'); return l; }));
   tagList(found[part]);
   const show = found[part].filter(g => !tag || g.tags?.some(t => key(t) === tag)).sort((a, b) => T(a.name).localeCompare(T(b.name), root.lang));
-  $('.tiles').replaceChildren(...show.map(g => el('div', { className: 'tile' }, el('img', { src: `previews/${g.id}.png`, alt: '', loading: 'lazy', width: 256, height: 256 }), el('a', { className: 'name', href: '#' + g.id, textContent: T(g.name) }), ...(part === 'models' ? [el('small', { textContent: L('By ', 'Автор: ') + g.author })] : []), el('div', { className: 'tags' }, ...(g.tags || []).map(t => tagLink(part, t))))));
+  $('.tiles').replaceChildren(...show.map(g => el('div', { className: 'tile' }, el('img', { src: `previews/${g.id}.png`, alt: '', loading: 'lazy', width: 256, height: 256 }), el('a', { className: 'name', href: '#' + g.id, textContent: T(g.name) }), ...(g.author ? [el('small', { textContent: byline(g) })] : []), el('div', { className: 'tags' }, ...(g.tags || []).map(t => tagLink(part, t))))));
   const none = $('.none'), other = part === 'models' ? 'generators' : 'models'; none.hidden = show.length > 0;
   if (!show.length) none.replaceChildren(L('Nothing found here. ', 'Здесь ничего не нашлось. '), ...(tag && found[part].length ? [el('a', { href: place(part), textContent: L('Search all tags', 'Искать по всем тегам') })] : found[other].length ? [el('a', { href: place(other), textContent: L('In the other part: ', 'В другом разделе: ') + num(found[other].length) })] : [L('Try another word.', 'Попробуйте другое слово.')]));
 }
@@ -161,13 +161,21 @@ function cuts() {
   }));
 }
 
-function itemTags() { $('#one .tags').replaceChildren(...(now.it.tags || []).map(t => tagLink(part, t))); }
+function byline(it) {
+  return it.author ? L('By ', 'Автор: ') + it.author : '';
+}
+function itemDetails(it) {
+  $('#one h1').textContent = T(it.name);
+  $('.author').textContent = byline(it);
+  $('.about').textContent = T(it.description);
+  $('#one .tags').replaceChildren(...(it.tags || []).map(t => tagLink(part, t)));
+}
 async function open(id, query) {
   const g = index.generators.find(x => x.id === id), m = index.models.find(x => x.id === id), it = g || m; if (!it) { location.hash = ''; return; }
   const its = g ? 'generators' : 'models'; if (its !== part) tag = ''; part = its; words();
   const me = now = { id, it, fresh: true };
   $('#list').hidden = true; $('#one').hidden = false; scrollTo(0, 0); $('#one').classList.toggle('plain', !g);
-  $('#one h1').textContent = T(it.name); $('.about').textContent = T(it.description) || (m ? L('By ', 'Автор: ') + it.author : ''); itemTags(); $('.params').replaceChildren(); $('.facts').textContent = ''; $('.get').disabled = true; $('.cutbox').hidden = true; $('.cutbtn').setAttribute('aria-expanded', 'false');
+  itemDetails(it); $('.params').replaceChildren(); $('.facts').textContent = ''; $('.get').disabled = true; $('.cutbox').hidden = true; $('.cutbtn').setAttribute('aria-expanded', 'false');
   try { view ||= new View($('canvas')); } catch { say(L('This browser cannot show 3D (WebGL 2 is needed).', 'Этот браузер не умеет показывать 3D (нужен WebGL 2).')); return; }
   view.clear(); view.turn = it.turn ?? (g ? 180 : 0); const ghost = $('.ghost'); ghost.src = `previews/${id}.png`; ghost.hidden = false; say(L('Loading…', 'Загружаю…'), true);
   try {
@@ -209,6 +217,6 @@ $('.get').onclick = download; $('.home').onclick = () => view.home(view.turn); $
 $('.search input').oninput = () => { if (now) { history.pushState(null, '', place(part)); route(); } else tiles(); };
 document.querySelectorAll('.lang button').forEach(b => b.onclick = async () => {
   root.lang = b.dataset.l; try { localStorage.setItem('lang', root.lang); } catch { } words(); tiles();
-  if (now) { const me = now; $('#one h1').textContent = T(me.it.name); $('.about').textContent = T(me.it.description) || $('.about').textContent; itemTags(); if (me.info) facts(); if (me.params) { await engine.setup(me.from); const d = await engine.do('describe'); if (same(me)) { d.params.forEach((p, i) => { me.params[i].label = p.label; me.params[i].labels = p.labels; me.params[i].placeholder = p.placeholder; }); form(); } } }
+  if (now) { const me = now; itemDetails(me.it); if (me.info) facts(); if (me.params) { await engine.setup(me.from); const d = await engine.do('describe'); if (same(me)) { d.params.forEach((p, i) => { me.params[i].label = p.label; me.params[i].labels = p.labels; me.params[i].placeholder = p.placeholder; }); form(); } } }
 });
 index = await (await fetch('catalog.json', { cache: 'no-cache' })).json(); words(); addEventListener('hashchange', route); route(); tiles();

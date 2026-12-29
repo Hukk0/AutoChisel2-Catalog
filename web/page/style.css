@@ -47,6 +47,9 @@ aside .tags{font-size:15px;gap:2px 11px;margin:-8px 0 18px}
 #one{display:grid;grid-template-columns:360px minmax(0,1fr);height:calc(100vh - 64px);height:calc(100dvh - 64px)}
 aside{overflow:auto;padding:18px 20px 40px;background:var(--side);border-right:1px solid var(--line)}
 aside h1{font-size:25px}.back{color:var(--act);text-decoration:none;font-size:15px;display:inline-block;margin:0 0 10px}.back:hover{text-decoration:underline}
+.author,.tile small{overflow-wrap:anywhere}
+.author{font-size:15px;margin:0 0 12px;color:var(--ink)}
+.author:empty,.about:empty{display:none}
 .about{color:var(--soft);font-size:15px;line-height:1.5;margin:0 0 18px}
 .params label,.params .row{display:block;margin:0 0 13px;font-size:15px;line-height:1.35}
 .params .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;color:var(--soft);margin:0 0 5px}
