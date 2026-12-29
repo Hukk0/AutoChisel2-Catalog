@@ -19,14 +19,17 @@ Keep the stroke format and rasterizer in `growth.c` in sync with `ChristmasTreeG
 
 The page passes the game maximum of 4,398,046,511,104 voxels to both engines. The actual size that fits depends on the generator, the distribution of materials and the available memory. The wasm32 heap can grow to 4 GB in the fast engine or 2 GB in the plain engine. The browser may run out earlier.
 
-Above 100,000 detailed cells or 1,000,000 total cells the worker reduces preview resolution. The worker preserves the full model for .chisel export. On browsers with Memory64 and raw Deflate streams, it copies the original runs and detailed cells to a separate wasm64 memory, then releases the C# shape. The 16 GiB maximum on that memory is a ceiling. Allocation grows to fit each model. Generation still has to fit in the .NET heap.
+Above 100,000 detailed cells or 1,000,000 total cells the worker reduces preview resolution. The worker preserves the full model for .chisel export. On browsers with Memory64, it copies the original runs and detailed cells to a separate wasm64 memory, then releases the C# shape. The 16 GiB maximum on that memory is a ceiling. Allocation grows to fit each model. Generation still has to fit in the .NET heap.
 
-The worker uses the mod writer for small models, free shapes that need to be cut again from a non-aligned corner, and when the storage module is unavailable. Otherwise storage.c encodes original cells into groups of at most 1 MiB. The encoder uses raw DEFLATE for solid cells. It first tries a 13-byte match at distance 14, then tries shorter matches around a changing palette index. Each candidate must pass a size check. Other groups use the browser’s Deflate implementation in up to six background workers, with local compression as a fallback. The page preserves group order and assembles the download from Blob parts. The file still needs browser storage and export can fail even if preview succeeds.
+The worker uses the mod writer for small models, free shapes that need to be cut again from a non-aligned corner, and when the storage module is unavailable. Otherwise storage.c follows the same 8192-cell and 1 MiB planning limits as CompactModelFile. Available workers take the next group independently, with up to 20 workers and a 32 MiB input window. Each group uses Brotli quality 5 and window 22. When workers are blocked, the engine uses the same encoder locally. The page preserves group order and assembles the download from Blob parts. The file still needs browser storage and export can fail even if preview succeeds.
 
 Rebuild the storage module from the repository root with Clang and wasm-ld (the ones supplied by wasm-tools work). The compiled file is checked in. Node with Memory64 can check mixed cells, repeated export and addresses above 4 GiB.
 
 ```
-clang --target=wasm64 -O3 -nostdlib -fno-builtin "-Wl,--no-entry,--export=encode,--export=checksum,--export=reset,--export=length,--export=packRuns,--export-memory,--max-memory=17179869184,--strip-all" web/storage.c -o web/page/storage.wasm
+clang --target=wasm64 -O3 -nostdlib -fno-builtin "-Wl,--no-entry,--export=encode,--export=checksum,--export=reset,--export=length,--export-memory,--max-memory=17179869184,--strip-all" web/storage.c -o web/page/storage.wasm
+# LIB is the Emscripten sysroot/lib/wasm32-emscripten directory.
+# BR is runtimes/browser-wasm/native in the .NET browser runtime pack.
+clang --target=wasm32 -O3 -nostdlib "-Wl,--no-entry,--export=pack,--export=input,--export=output,--export-memory,--initial-memory=33554432,-z,stack-size=1048576,--strip-all" web/brotli.c -L"$LIB" -L"$BR" -lbrotlienc -lbrotlicommon -ldlmalloc -lc -lcompiler_rt -o web/page/brotli.wasm
 node tools/test-storage.mjs
 ```
 

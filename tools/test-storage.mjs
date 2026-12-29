@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { storeModel } from '../web/page/storage.js';
+import { brotliDecompressSync, deflateRawSync } from 'node:zlib';
+import { storeModel, repackModel } from '../web/page/storage.js';
 import { readChisel } from './chisel.mjs';
 
 const wasm = fs.readFileSync(new URL('../web/page/storage.wasm', import.meta.url));
-globalThis.fetch = async () => new Response(wasm);
+const brotli = fs.readFileSync(new URL('../web/page/brotli.wasm', import.meta.url));
+globalThis.fetch = async url => new Response(url.endsWith('brotli.wasm') ? brotli : wasm);
 const voxels = new Uint8Array(8192);
 voxels[0] = 1; voxels[4095] = 2; voxels.fill(3, 4096, 8192);
 const rows = Int32Array.of(0,0,0,2,1, 1,0,0,1,-1, 2,0,0,1,-2);
@@ -17,12 +19,13 @@ assert(api.released);
 assert.deepEqual(model.rows,rows);
 for(let pass=0; pass<2; pass++){
   const file=Buffer.from(await (await model.save()).arrayBuffer());
+  assert.equal(file[6],2);
   assert.equal(file[7],1);
   const cells=[];
   const result=readChisel(file,{cells:4,rawBytes:65536,side:48},(x,y,z,full,c,indices,colours)=>{
     cells.push([x,y,z]);
     if (x===1) { assert.deepEqual([...indices],[0,4095]); assert.deepEqual([...colours],[1,2]); }
-    if (x===2) { assert.equal(indices.length,4096); assert(colours.every(c=>c===3)); }
+    if (x===2) { assert(full); assert.equal(c,3); }
   });
   assert.deepEqual(cells,[[0,0,0],[0,0,1],[1,0,0],[2,0,0]]);
   assert.equal(result.voxels,info.voxels);
@@ -38,30 +41,37 @@ new Int32Array(w.memory.buffer,2097152,5).set([2,3,4,1,-1]);
 new Uint8Array(w.memory.buffer,upper,4096).fill(7);
 w.reset();
 assert.equal(w.encode(2097152n,1,BigInt(upper),262144n),1);
-assert.equal(w.length(),526);
-assert.equal(new Uint8Array(w.memory.buffer,262144+525,1)[0],7);
+assert.equal(w.length(),14);
+assert.equal(new Uint8Array(w.memory.buffer,262144+13,1)[0],7);
 console.log('Colour plane above 4 GiB OK');
-import { inflateRawSync } from 'node:zlib';
+// Match the game writer's group boundary even inside a long run.
+const run = await storeModel(api,{ ...info, cells:8193, detailed:0, voxels:8193*4096,
+  box:[0,0,0,15,15,8193*16-1] }, Int32Array.of(0,0,0,8193,1),1);
+const groupFile=Buffer.from(await (await run.save()).arrayBuffer());
+assert.equal(groupFile.readInt32LE(20),2);
+assert.equal(groupFile.readInt32LE(1081+20),8192);
+assert.equal(groupFile.readInt32LE(1081+32+20),1);
+console.log('Brotli group boundaries OK');
 
-// Exercise complete groups, changed coordinates, a 255 colour index, and
-// an incomplete last group. The output must be standard raw DEFLATE.
-for (const n of [293, 1024, 8191, 65536]) {
-  const src = Buffer.from(w.memory.buffer, 262144, 14*n);
-  for(let i=0;i<n;i++){
-    src.writeInt32LE(-1,i*14);
-    src.writeInt32LE(i>>10,i*14+4);
-    src.writeInt32LE((i&1023)-512,i*14+8);
-    src.writeUInt16LE(0xff00,i*14+12);
-  }
-  const size = w.packRuns(262144n,src.length,1310720n);
-  if (n===293) { assert.equal(size,0); continue; } // header overhead outweighs the match savings
-  assert(size>0);
-  const packed = new Uint8Array(w.memory.buffer,1310720,size);
-  assert.deepEqual(inflateRawSync(packed),src);
-  for(let i=0;i<n;i++)src.writeInt32LE(i,i*14);
-  assert.equal(w.packRuns(262144n,src.length,1310720n),0);
+// Recreate a two-group .NET export and verify both offsets and the extras checksum.
+const header = Buffer.from(groupFile.subarray(0,1081+64)), pieces = [header];
+header[6] = 1;
+let end = header.length;
+for (const p of [1081,1113]) {
+  const start = Number(groupFile.readBigUInt64LE(p));
+  const packed = deflateRawSync(brotliDecompressSync(groupFile.subarray(start,start+groupFile.readUInt32LE(p+8))));
+  header.writeBigUInt64LE(BigInt(end),p);
+  header.writeUInt32LE(packed.length,p+8);
+  pieces.push(packed);
+  end += packed.length;
 }
-console.log('Solid group deflate OK');
+const tail = Buffer.from(groupFile.subarray(-16));
+tail.writeBigUInt64LE(BigInt(end));
+const sum = BigInt.asUintN(64,w.checksum(0n,0) ^ (BigInt(end)*0x9E3779B97F4A7C15n));
+tail.writeUInt32LE(Number((sum ^ (sum>>32n)) & 0xffffffffn),8);
+const repacked = await repackModel(Buffer.concat([...pieces,tail]));
+assert.deepEqual(Buffer.from(await repacked.arrayBuffer()),groupFile);
+console.log('Mod writer repack OK');
 
 // A browser may block nested workers, or a worker may silently stop replying.
 // The local retry must keep the same data and terminate the abandoned worker.
@@ -83,17 +93,32 @@ try {
 }
 console.log('Compression worker fallback OK');
 
-// Short colour runs, changes at the 255/256 Z boundary and new XY rows.
-{
-  const n=65536, src=Buffer.from(w.memory.buffer,262144,n*14);
-  for(let i=0;i<n;i++){
-    src.writeInt32LE(-10,i*14);
-    src.writeInt32LE(i>>10,i*14+4);
-    src.writeInt32LE(i&1023,i*14+8);
-    src.writeUInt16LE((1+Math.floor(i/18)%255)<<8,i*14+12);
-  }
-  const size=w.packRuns(262144n,src.length,1310720n);
-  assert(size>0);
-  assert.deepEqual(inflateRawSync(new Uint8Array(w.memory.buffer,1310720,size)),src);
-  console.log('Colour runs OK');
+// Complete group zero last. Faster workers must keep taking new groups
+// while that group is outstanding, without changing a byte in the file.
+if (navigator.hardwareConcurrency > 2) {
+  const { compressGroup } = await import('../web/page/brotli.js');
+  const cells = 8192 * 24 + 1;
+  const large = await storeModel(api, { ...info, cells, detailed:0, voxels:cells*4096,
+    box:[0,0,0,15,15,cells*16-1] }, Int32Array.of(0,0,0,cells,1),1);
+  const reference = Buffer.from(await (await large.save()).arrayBuffer());
+  let next = 0, release;
+  const progress = [];
+  globalThis.Worker = class {
+    async postMessage(input) {
+      const index = next++;
+      const data = await compressGroup(input);
+      if (index === 0) await new Promise(resolve => { release = resolve; });
+      this.onmessage({data});
+      if (index === 24) release();
+    }
+    terminate() {}
+  };
+  try {
+    const result = await large.save(p => progress.push(p));
+    assert.equal(next,25);
+    assert.equal(progress.at(-1),100);
+    assert(progress.every((p,i) => !i || p > progress[i-1]));
+    assert.deepEqual(Buffer.from(await result.arrayBuffer()), reference);
+    console.log('Out-of-order compression matches serial export');
+  } finally { delete globalThis.Worker; }
 }

@@ -117,8 +117,39 @@ async function stop() { clearTimeout(timer); const me = now; again = false; forg
 function facts() { const b = now.info.box, s = [b[3] - b[0] + 1, b[4] - b[1] + 1, b[5] - b[2] + 1]; $('.facts').textContent = s.map(x => num(Math.ceil(x / 16))).join(' × ') + L(' blocks', ' блоков') + ' · ' + num(now.info.voxels) + L(' voxels', ' вокселей') + (now.info.level ? L(' · simplified view', ' · просмотр упрощён') : ''); $('.facts').title = now.info.level ? L('The model is too large to show every voxel. The file has all of them.', 'Модель слишком большая, чтобы показать каждый воксель. В файле они все.') : ''; }
 
 // Slice: only the picture changes, the model stays whole.
-let cutWait = false, cutAgain = false;
-async function cut() { if (now.lost) return; if (cutWait) { cutAgain = true; return; } cutWait = true; const me = now; try { const b = me.info.box, c = me.cut || b, m = await engine.do('mesh', { cut: c.some((v, i) => v !== b[i]) ? c : null }); if (same(me)) view.mesh(m); } catch { } cutWait = false; if (cutAgain) { cutAgain = false; cut(); } }
+async function cut() {
+  const me = now;
+  if (!me?.info || me.lost) return;
+  if (me.cutting) { me.cutAgain = true; return; }
+  me.cutting = true;
+  if (me.cutError?.parentNode === $('.msg')) say('');
+  me.cutError = null;
+  // Keep a single indicator while dragging. Only clear our own status message.
+  let indicator;
+  const slow = setTimeout(() => {
+    if (!same(me) || me.lost || running || me.saving || !$('.msg').hidden) return;
+    say(L('Updating slice…', 'Обновляю срез…'), true);
+    indicator = $('.msg').firstChild;
+  }, 250);
+  try {
+    do {
+      me.cutAgain = false;
+      const b = me.info.box, c = me.cut || b;
+      const m = await engine.do('mesh', { cut: c.some((v, i) => v !== b[i]) ? c : null });
+      if (!same(me) || me.lost) return;
+      view.mesh(m);
+    } while (me.cutAgain);
+  } catch (e) {
+    if (same(me) && !me.lost && !running && !me.saving && e.message !== 'stopped' && ($('.msg').hidden || indicator?.parentNode === $('.msg'))) {
+      say(L('Could not update the slice. ', 'Не удалось обновить срез. ') + e.message);
+      me.cutError = $('.msg').firstChild;
+    }
+  } finally {
+    clearTimeout(slow);
+    me.cutting = false;
+    if (indicator?.parentNode === $('.msg')) say('');
+  }
+}
 function cuts() {
   const b = now.info.box, c = now.cut;
   $('.cutbox').replaceChildren(...['X', 'Y', 'Z'].map((n, a) => {

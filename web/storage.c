@@ -22,12 +22,12 @@ u64 checksum(const byte *p, unsigned n) {
 }
 
 // Partially filled cells use a bit mask. Preserve every original palette index.
-static unsigned detail(byte *o, const byte *v) {
+static unsigned detail(byte *o, const byte *v, unsigned *estimate) {
     unsigned n=0, first=0, many=0;
     for (int i=0; i<512; ++i) {
         unsigned mask=0;
         for (int b=0; b<8; ++b) {
-            unsigned c=*v++;
+            unsigned c=v[8*i+b];
             if (!c) continue;
             mask |= 1u<<b;
             if (!first) first=c;
@@ -36,122 +36,35 @@ static unsigned detail(byte *o, const byte *v) {
         }
         o[1+i]=mask;
     }
-    o[0]=many ? 5 : 1;
-    return 513+(many ? n : 1);
+    // The mod plans groups from an upper bound, even for monochrome cells.
+    *estimate += 13 + (2+2*n < 512 ? 2+2*n : 512) + n;
+    unsigned p=513, tag=1;
+    if (n==4096) { p=1; tag=0; }
+    else if (2+2*n < 512) {
+        tag=2; o[1]=n; o[2]=n>>8; p=3;
+        for (unsigned i=0;i<4096;i++) if (v[i]) {
+            o[p++]=i; o[p++]=i>>8;
+        }
+    }
+    o[0]=tag | (many ? 4 : 0);
+    unsigned colours=many ? n : 1;
+    if (p!=513) for (unsigned i=0;i<colours;i++) o[p+i]=o[513+i];
+    return p+colours;
 }
 
 unsigned encode(const Row *rows, unsigned count, const byte *cells, byte *out) {
     size=0;
-    unsigned done=0;
-    while (row<count && size<=1048576-4621 && done<65536) {
+    unsigned done=0, estimate=0;
+    while (row<count && estimate<1048576 && done<8192) {
         const Row *r=rows+row;
         byte *p=out+size;
         ((Word*)p)->value=r->x;
         ((Word*)(p+4))->value=r->y;
         ((Word*)(p+8))->value=r->z+offset;
-        if (r->colour<0) size+=12+detail(p+12,cells+(u64)(-1-r->colour)*4096);
-        else { p[12]=0; p[13]=r->colour; size+=14; }
+        if (r->colour<0) size+=12+detail(p+12,cells+(u64)(-1-r->colour)*4096,&estimate);
+        else { p[12]=0; p[13]=r->colour; size+=14; estimate+=14; }
         if (++offset==(unsigned)r->count) { ++row; offset=0; }
         ++done;
     }
     return done;
-}
-
-// Raw DEFLATE for long sequences of 14-byte solid cells. Across adjacent
-// cells only the low byte of Z usually changes. A single distance (14)
-// and match length (13) suffice. Check the bytes before every match.
-typedef struct { byte *p; unsigned bits, used; } Writer;
-static inline void put(Writer *w, unsigned value, unsigned width) {
-    w->bits |= value << w->used;
-    w->used += width;
-    while (w->used >= 8) {
-        *w->p++ = (byte)w->bits;
-        w->bits >>= 8;
-        w->used -= 8;
-    }
-}
-
-static inline void literal(Writer *w, unsigned c) {
-    // Canonical codes: symbol 266 gets 0, bytes 0..254 get 256..510,
-    // byte 255 and end-of-block get 1022 and 1023. Send MSB first.
-    if (c == 255) put(w,511,10);
-    else put(w,__builtin_bitreverse32(256+c)>>23,9);
-}
-
-static unsigned longRuns(const byte *src, unsigned n, byte *dst) {
-    if (n < 4096 || n % 14) return 0;
-    Writer w = {dst,0,0};
-    put(&w,5,3); // final block, dynamic Huffman
-    put(&w,10,5); put(&w,7,5); put(&w,14,4);
-    // Code lengths 0,1,9,10 each use two bits.
-    for (int i=0;i<18;i++) put(&w,(i==3 || i==6 || i==8 || i==17)?2:0,3);
-    for (int i=0;i<255;i++) put(&w,1,2);
-    put(&w,15,4); // two ten-bit symbols
-    put(&w,0,18); put(&w,2,2); // 257..265 unused, 266 one bit
-    put(&w,0,14); put(&w,2,2); // distance symbol 7 only
-    unsigned i=0;
-    for (;i<22;i++) literal(&w,src[i]);
-    while (i+14<=n) {
-        if ((unsigned)(w.p-dst)>n/7) return 0; // prefer general compression
-        literal(&w,src[i++]);
-        const byte *p=src+i;
-        if (((const Long*)p)->value==((const Long*)(p-14))->value &&
-            ((const Long*)(p+5))->value==((const Long*)(p-9))->value) {
-            put(&w,8,5); // length 13 + 0, distance 13 + 1
-            i+=13;
-        } else {
-            for (int j=0;j<13;j++) literal(&w,src[i++]);
-        }
-    }
-    for (;i<n;i++) literal(&w,src[i]);
-    put(&w,1023,10);
-    if (w.used) *w.p++ = (byte)w.bits;
-    return w.p-dst;
-}
-
-// Solid cells with frequent colour changes. At distance 14 the four bytes
-// after low Z and the eight bytes of the next XY can still be reused.
-// Canonical codes: 266 (length 13) has one bit, 258 and 262 (4 and 8)
-// have five each. Literals 0..190 take nine bits, the rest and EOB ten.
-static inline void colourLiteral(Writer *w, unsigned c) {
-    if (c < 191) put(w,__builtin_bitreverse32(288+c)>>23,9);
-    else put(w,__builtin_bitreverse32(767+c)>>22,10);
-}
-
-unsigned packRuns(const byte *src, unsigned n, byte *dst) {
-    unsigned packed = longRuns(src,n,dst);
-    if (packed || n < 16384 || n % 14) return packed;
-    Writer w = {dst,0,0};
-    put(&w,5,3); put(&w,10,5); put(&w,7,5); put(&w,14,4);
-    // Code-length alphabet: 0,1,5 have 2 bits and 9,10 have 3.
-    const byte lengths[18]={0,0,0,2,0,0,3,0,3,2,0,0,0,0,0,0,0,2};
-    for (int i=0;i<18;i++) put(&w,lengths[i],3);
-    for (int i=0;i<191;i++) put(&w,3,3);
-    for (int i=191;i<=256;i++) put(&w,7,3);
-    put(&w,0,2); put(&w,1,2); put(&w,0,6); put(&w,1,2);
-    put(&w,0,6); put(&w,2,2);
-    put(&w,0,14); put(&w,2,2);
-    unsigned i=0;
-    for (;i<22;i++) colourLiteral(&w,src[i]);
-    while (i+14<=n) {
-        if ((unsigned)(w.p-dst)>n/6) return 0;
-        colourLiteral(&w,src[i++]);
-        const byte *p=src+i;
-        int head=((const Word*)p)->value==((const Word*)(p-14))->value;
-        int xy=((const Long*)(p+5))->value==((const Long*)(p-9))->value;
-        if (head && xy && p[4]==p[-10]) {
-            put(&w,8,5);
-        } else {
-            if (head) put(&w,65,8); // length 4, distance 14
-            else for(int j=0;j<4;j++) colourLiteral(&w,p[j]);
-            colourLiteral(&w,p[4]);
-            if (xy) put(&w,81,8); // length 8, distance 14
-            else for(int j=5;j<13;j++) colourLiteral(&w,p[j]);
-        }
-        i+=13;
-    }
-    for (;i<n;i++) colourLiteral(&w,src[i]);
-    put(&w,1023,10);
-    if (w.used) *w.p++ = (byte)w.bits;
-    return w.p-dst;
 }

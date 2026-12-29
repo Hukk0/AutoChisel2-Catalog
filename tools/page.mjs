@@ -48,8 +48,8 @@ const models = index.models.map(m => {
   return { ...said(m), turn: of('models', m.id, 'model.json').turn || 0, voxels: r.voxels, box: [...r.min, ...r.max], palette: Array.from({ length: 256 }, (_, i) => p[i * 4] << 16 | p[i * 4 + 1] << 8 | p[i * 4 + 2]) };
 });
 // A changed file gets a new address: browsers keep the old one for a while otherwise, and old and new parts would meet.
-const stamp = { 'growth.wasm': sum(fs.readFileSync(path.join(made, 'growth.wasm'))), 'storage.wasm': sum(fs.readFileSync(path.join(made, 'storage.wasm'))) };
-for (const [file, inside] of [['style.css', []], ['view.js', []], ['tags.js', []], ['deflate.js', []], ['storage.js', ['./storage.wasm', './deflate.js']], ['growth.js', ['./growth.wasm']], ['engine.js', ['./storage.js', './growth.js']], ['app.js', ['./view.js', './tags.js', 'engine.js']], ['index.html', ['style.css', 'app.js']]]) {
+const stamp = { 'brotli.wasm': sum(fs.readFileSync(path.join(made, 'brotli.wasm'))), 'growth.wasm': sum(fs.readFileSync(path.join(made, 'growth.wasm'))), 'storage.wasm': sum(fs.readFileSync(path.join(made, 'storage.wasm'))) };
+for (const [file, inside] of [['style.css', []], ['view.js', []], ['tags.js', []], ['brotli.js', ['./brotli.wasm']], ['compress.js', ['./brotli.js']], ['storage.js', ['./storage.wasm', './brotli.js', './compress.js']], ['growth.js', ['./growth.wasm']], ['engine.js', ['./storage.js', './growth.js']], ['app.js', ['./view.js', './tags.js', 'engine.js']], ['index.html', ['style.css', 'app.js']]]) {
   const p = path.join(made, file);
   let text = fs.readFileSync(p, 'utf8');
   for (const name of inside) {

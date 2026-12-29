@@ -1,6 +1,6 @@
 // Runs off the page's own thread: the generators (the mod's own code) and the surface of the model that is drawn.
 // Messages: {n, do, ...} -> {n, ok|error}.
-import { storeModel } from './storage.js';
+import { storeModel, repackModel } from './storage.js';
 let stored = null;
 let api = null, where = null, data = null, level = 0;   // level: the cells are 2^level times as coarse as the model
 const PART = 2048;   // cells taken from the engine at a time: 8 MB
@@ -84,7 +84,10 @@ const work = {
   },
   mesh: m => mesh(m.cut),
   slab: m => surface(m.rows,m.cells,null,m.origin,m.scale,m.lo,m.hi),
-  chisel: m => stored ? stored.save(progress => postMessage({ n: m.n, progress })) : Uint8Array.from(api.Chisel()),
+  chisel(m) {
+    const report = progress => postMessage({ n: m.n, progress });
+    return stored ? stored.save(report) : repackModel(Uint8Array.from(api.Chisel()), report);
+  },
 };
 
 // ------------------------------------------------------------------ cells
